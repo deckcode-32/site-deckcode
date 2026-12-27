@@ -53,7 +53,7 @@ export function WhatIDoFooterSection({ clothEngine, onOpenCredits }: WhatIDoFoot
     clothEngine.registerItem({
       id: PORTRAIT_ID,
       element: el,
-      posterUrl: '/assets/images/caio-portrait-bw.webp',
+      posterUrl: '/assets/images/caio-portrait-bw.webp?v=2',
       showPill: false,
       showCtrl: false,
       isPortrait: true,
@@ -207,7 +207,7 @@ export function WhatIDoFooterSection({ clothEngine, onOpenCredits }: WhatIDoFoot
           className="relative aspect-[4/5] w-[170px] shrink-0 cursor-pointer overflow-hidden rounded-[6px] sm:w-[200px] md:w-[clamp(190px,16vw,260px)]"
         >
           <img
-            src="/assets/images/caio-portrait-bw.webp"
+            src="/assets/images/caio-portrait-bw.webp?v=2"
             alt={`${BRAND.founder} — Fundador da ${BRAND.name}`}
             className="pointer-events-none h-full w-full object-cover opacity-0"
             loading="lazy"

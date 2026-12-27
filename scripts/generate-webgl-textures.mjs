@@ -112,23 +112,30 @@ async function generateFounderEditorialPortrait() {
     }
   }
 
-  // Crop & grade Caio's cutout into high-contrast monochrome editorial portrait
+  // Center-crop square/portrait source cleanly into 5:6 keeping face and deckCode hoodie logo intact
   const meta = await sharp(srcPath).metadata();
-  const cropH = Math.round((meta.height ?? 1000) * 0.78);
+  const srcW = meta.width ?? 640;
+  const srcH = meta.height ?? 640;
+  const targetRatio = w / h;
+  const cropW = srcW / srcH > targetRatio ? Math.round(srcH * targetRatio) : srcW;
+  const cropH = srcW / srcH > targetRatio ? srcH : Math.round(srcW / targetRatio);
+  const cropLeft = Math.round((srcW - cropW) / 2);
+
   const portraitLayer = await sharp(srcPath)
-    .extract({ left: 0, top: 0, width: meta.width ?? 800, height: cropH })
-    .resize(w, h, { fit: 'cover', position: 'top' })
+    .extract({ left: cropLeft, top: 0, width: cropW, height: cropH })
+    .resize(w, h, { kernel: sharp.kernel.lanczos3 })
     .grayscale()
-    .modulate({ brightness: 0.96 })
-    .linear(1.22, -16)
+    .modulate({ brightness: 0.94 })
+    .linear(1.12, -10)
+    .sharpen({ sigma: 0.8 })
     .png()
     .toBuffer();
 
-  // Bottom shadow fade so shoulders melt naturally into #0a0a0a
+  // Very gentle bottom shadow fade starting at 86% so hoodie logo stays crisp
   const fadeRaw = Buffer.alloc(w * h * 4);
   for (let y = 0; y < h; y++) {
     const t = y / h;
-    const alpha = t > 0.68 ? Math.round(Math.pow((t - 0.68) / 0.32, 1.5) * 235) : 0;
+    const alpha = t > 0.86 ? Math.round(Math.pow((t - 0.86) / 0.14, 1.4) * 200) : 0;
     for (let x = 0; x < w; x++) {
       const idx = (y * w + x) * 4;
       fadeRaw[idx] = 10;

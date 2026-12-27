@@ -528,7 +528,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
             className="pointer-events-none absolute -inset-12 z-0"
           >
             <img
-              src="/assets/images/caio-portrait-bw.webp"
+              src="/assets/images/caio-portrait-bw.webp?v=2"
               alt=""
               className="h-full w-full scale-110 object-cover opacity-[0.18] blur-[18px] saturate-0"
             />
