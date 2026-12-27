@@ -6,12 +6,12 @@ import { setCursorMode } from '@/motion/worldState';
 type PillMode = null | 'brands' | 'results';
 
 const IMPACT_MILESTONES = [
-  { metric: '5,9 bi+', label: 'XMLs · nf-stock' },
-  { metric: '1M+', label: 'usuários · Alterdata' },
-  { metric: '412 mil+', label: 'empresas ativas' },
   { metric: '14+', label: 'plataformas no ar' },
+  { metric: '21', label: 'empreendimentos · BPWL' },
+  { metric: '238', label: 'ossos 3D · Korpus' },
+  { metric: 'CLT', label: 'Alterdata Software' },
   { metric: '4+ anos', label: 'engenharia web' },
-  { metric: '35+ anos', label: 'ecossistema Alterdata' },
+  { metric: '100%', label: 'sites sob medida' },
 ];
 
 /**

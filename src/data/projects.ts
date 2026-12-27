@@ -330,7 +330,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'nf-stock × Alterdata',
     category: 'alterdata-saas',
     categoryLabel: 'SaaS & Fiscal',
-    tagline: 'Automação fiscal inteligente e guarda segura de documentos XML.',
+    tagline: 'Plataforma de automação fiscal inteligente e guarda segura de documentos XML (CLT Alterdata).',
     liveUrl: 'https://nfstock.com.br/',
     screenshot: imgNfStock,
     sceneImage: sceneNfStock,
@@ -340,13 +340,13 @@ export const PROJECTS: ProjectCaseDetail[] = [
     shaderAccentRgb: [0.95, 0.76, 0.68],
     headline: 'nf-stock — Automação Fiscal Inteligente',
     introParagraphs: [
-      'O site nf-stock foi desenvolvido para apresentar uma solução tecnológica avançada da Alterdata, focada em automação fiscal e armazenamento seguro de documentos XML. O portal comunica de forma clara como a plataforma impulsionada por IA transforma a gestão de notas fiscais para empresas de todos os portes.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. O site apresenta o nf-stock, uma plataforma de automação fiscal e armazenamento seguro de documentos XML (NF-e, NFCe/CFe, CTe e NFSe) que simplifica a gestão de notas fiscais com apoio de IA.',
     ],
     highlights: [
       {
         title: 'Proposta de Valor Centralizada',
         description:
-          'Destaca imediatamente automação fiscal inteligente e armazenamento seguro de XML para NF-e, NFCe/CFe, CTe e NFSe com a chamada "É rápido, é fácil, é NFSTOCK!".',
+          'Destaca automação fiscal inteligente e armazenamento seguro de XML para NF-e, NFCe/CFe, CTe e NFSe.',
       },
       {
         title: 'Segmentação de Público',
@@ -354,9 +354,9 @@ export const PROJECTS: ProjectCaseDetail[] = [
           'Comunicação direcionada com jornadas específicas para Pequenas Empresas, Grandes Empresas, Escritórios Contábeis e Administradoras de Condomínios.',
       },
       {
-        title: 'Prova Social e Escala',
+        title: 'Prova Social e Depoimentos',
         description:
-          'Números expressivos como mais de 5,9 bilhões de documentos armazenados e mais de 412 mil empresas ativas, acompanhados de depoimentos reais.',
+          'Apresentação da confiabilidade da plataforma por meio de depoimentos de clientes e cobertura nacional.',
       },
       {
         title: 'Transparência e API',
@@ -365,11 +365,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
       },
     ],
     closingParagraph:
-      'Um portal estruturado como motor comercial de alta conversão, educando o mercado e apresentando o nf-stock como padrão em gestão fiscal.',
-    metrics: [
-      { value: '5,9 bi+', label: 'documentos XML armazenados' },
-      { value: '412 mil+', label: 'empresas ativas na plataforma' },
-    ],
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software, estruturado como portal institucional e comercial do nf-stock.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'Joomla', 'YOOtheme', 'SEO'],
     videoDesktop: '/media/cases/site-nf-stock-desktop.mp4',
     videoMobile: '/media/cases/site-nf-stock-mobile.mp4',
@@ -379,14 +375,14 @@ export const PROJECTS: ProjectCaseDetail[] = [
         desktop: '/media/cases/site-nf-stock-desktop.mp4',
         mobile: '/media/cases/site-nf-stock-mobile.mp4',
         poster: '/media/cases/site-nf-stock-poster.webp',
-        caption: 'Hero, proposta de valor e indicadores de escala ao vivo em nfstock.com.br',
+        caption: 'Hero e proposta de valor da plataforma nf-stock em nfstock.com.br',
         aspect: 16 / 9,
       },
       {
         desktop: '/media/cases/site-nf-stock-clip2-desktop.mp4',
         mobile: '/media/cases/site-nf-stock-clip2-mobile.mp4',
         poster: '/media/cases/site-nf-stock-clip2-poster.webp',
-        caption: 'Seções segmentadas, depoimentos interativos e cobertura nacional de UFs',
+        caption: 'Seções segmentadas, depoimentos e visão geral das soluções fiscais',
         aspect: 16 / 9,
       },
     ],
@@ -400,7 +396,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'Conexão ERP × Alterdata',
     category: 'alterdata-saas',
     categoryLabel: 'Programa & Simulador',
-    tagline: 'Programa de indicações Alterdata com simulador interativo de ganhos.',
+    tagline: 'Programa de indicações Alterdata com simulador interativo de ganhos (CLT Alterdata).',
     liveUrl: 'https://conexaoerp.com.br/',
     screenshot: imgConexaoErp,
     sceneImage: sceneConexaoErp,
@@ -410,18 +406,18 @@ export const PROJECTS: ProjectCaseDetail[] = [
     shaderAccentRgb: [0.62, 0.36, 0.87],
     headline: 'Conexão ERP — Simulador & Programa de Indicação',
     introParagraphs: [
-      'O Conexão ERP foi criado como plataforma central para o programa de indicações da Alterdata, permitindo que qualquer parceiro transforme conexões profissionais em renda recorrente com cálculo transparente em tempo real.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. O Conexão ERP é a plataforma do programa de indicações da Alterdata, onde parceiros podem indicar empresas e acompanhar a simulação de ganhos de forma simples e transparente.',
     ],
     highlights: [
       {
         title: 'Proposta de Valor Direta',
         description:
-          'Comunicação direta de 10% de comissão recorrente sobre cada cliente indicado por até 36 meses ("Indicou? Fechou? Ganhou!").',
+          'Explica de forma objetiva como funciona a parceria de indicação recorrente para quem recomenda soluções ERP da Alterdata.',
       },
       {
         title: 'Simulador Interativo de Ganhos',
         description:
-          'Controle deslizante em tempo real que calcula o potencial de lucro acumulado ao longo de 36 meses conforme o volume de indicações.',
+          'Controle deslizante em tempo real que permite simular o potencial de retorno conforme a quantidade de indicações realizadas.',
       },
       {
         title: 'Fluxo Mobile-First e FAQ Completo',
@@ -430,11 +426,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
       },
     ],
     closingParagraph:
-      'Uma experiência digital clara e interativa que converte visitantes em indicadores ativos com simulação imediata de retorno.',
-    metrics: [
-      { value: '10%', label: 'comissão recorrente por indicação' },
-      { value: '36 meses', label: 'de recorrência simulável' },
-    ],
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software, unindo clareza comercial e simulação interativa.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'Joomla', 'YOOtheme'],
     videoDesktop: '/media/cases/site-conexao-erp-desktop.mp4',
     videoMobile: '/media/cases/site-conexao-erp-mobile.mp4',
@@ -451,7 +443,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
         desktop: '/media/cases/site-conexao-erp-clip2-desktop.mp4',
         mobile: '/media/cases/site-conexao-erp-clip2-mobile.mp4',
         poster: '/media/cases/site-conexao-erp-clip2-poster.webp',
-        caption: 'Jornada de indicação em 3 passos, benefícios e FAQ interativo',
+        caption: 'Jornada de indicação passo a passo, benefícios e FAQ interativo',
         aspect: 16 / 9,
       },
     ],
@@ -470,7 +462,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'Alterdata Software',
     category: 'alterdata-saas',
     categoryLabel: 'Portal Corporativo',
-    tagline: 'Principal portal institucional da líder em software com 35+ anos.',
+    tagline: 'Portal institucional da Alterdata reunindo seu ecossistema de softwares (CLT Alterdata).',
     liveUrl: 'https://www.alterdata.com.br/',
     screenshot: imgAlterdata,
     sceneImage: sceneAlterdata,
@@ -480,7 +472,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     shaderAccentRgb: [0.5, 0.75, 1.0],
     headline: 'Portal Institucional Alterdata Software',
     introParagraphs: [
-      'O portal institucional da Alterdata é o principal ponto de contato digital de uma das maiores empresas de software do país, organizando um ecossistema completo de soluções contábeis, empresariais, imobiliárias e de gestão para mais de 1 milhão de usuários.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. É o principal portal institucional da empresa, organizando seu ecossistema completo de soluções contábeis, empresariais, imobiliárias e de gestão em uma navegação clara e direta.',
     ],
     highlights: [
       {
@@ -489,22 +481,18 @@ export const PROJECTS: ProjectCaseDetail[] = [
           'Arquitetura de informação clara dividindo Contábil, Empresarial, Imobiliário e Gestão para conduzir o visitante rapidamente ao produto certo.',
       },
       {
-        title: 'Autoridade Institucional e Prova Social',
+        title: 'Conteúdo Institucional e Ecossistema',
         description:
-          'História de mais de 35 anos, prêmios, Alterdata Social, localizador de filiais, blog, podcast e Universidade Alterdata (UCA).',
+          'Reúne história da empresa, prêmios, Alterdata Social, localizador de filiais, blog, podcast e Universidade Alterdata (UCA).',
       },
       {
-        title: 'Múltiplos Canais de Conversão',
+        title: 'Múltiplos Canais de Atendimento',
         description:
-          'Fluxos dedicados para agendamento de demonstração, chat comercial, 0800 e portal de carreiras.',
+          'Fluxos dedicados para agendamento de demonstração, chat comercial, central telefônica e portal de carreiras.',
       },
     ],
     closingParagraph:
-      'A face digital da Alterdata, unindo clareza corporativa, captação de leads e escala de conteúdo.',
-    metrics: [
-      { value: '1M+', label: 'usuários atendidos' },
-      { value: '35+ anos', label: 'de liderança em software' },
-    ],
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software, consolidando a presença digital institucional da marca.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'PHP', 'Joomla', 'YOOtheme'],
     videoDesktop: '/media/cases/site-alterdata-desktop.mp4',
     videoMobile: '/media/cases/site-alterdata-mobile.mp4',
@@ -514,7 +502,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
         desktop: '/media/cases/site-alterdata-desktop.mp4',
         mobile: '/media/cases/site-alterdata-mobile.mp4',
         poster: '/media/cases/site-alterdata-poster.webp',
-        caption: 'Navegação institucional, números de autoridade e soluções corporativas',
+        caption: 'Navegação institucional e apresentação das soluções corporativas',
         aspect: 16 / 9,
       },
       {
@@ -535,7 +523,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'Alterdata Experience',
     category: 'eventos',
     categoryLabel: 'Evento Itinerante',
-    tagline: 'Hub do evento itinerante de inovação e tecnologia empresarial pelo Brasil.',
+    tagline: 'Hub do evento itinerante de inovação e tecnologia empresarial (CLT Alterdata).',
     liveUrl: 'https://experience.alterdata.com.br/',
     screenshot: imgAlterdataXp,
     sceneImage: sceneAlterdataXp,
@@ -545,7 +533,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     shaderAccentRgb: [0.3, 0.82, 0.96],
     headline: 'Alterdata Experience — Inovação pelo Brasil',
     introParagraphs: [
-      'O Alterdata Experience conecta lideranças e empresários em diversas capitais do Brasil com conteúdo exclusivo, palestras e o espaço Trade Innovation — traduzido digitalmente em uma experiência noturna de alto contraste e ritmo editorial.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. O Alterdata Experience é o portal oficial do evento itinerante da empresa, criado para conectar lideranças e empresários em diversas capitais com palestras, conteúdo e espaço de inovação.',
     ],
     highlights: [
       {
@@ -565,7 +553,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
       },
     ],
     closingParagraph:
-      'Uma vitrine dinâmica construída para gerar inscrições qualificadas em cada parada do roadshow nacional.',
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software, reunindo programação, cidades e inscrições do roadshow.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'Joomla', 'YOOtheme'],
     videoDesktop: '/media/cases/site-alterdata-experience-desktop.mp4',
     videoMobile: '/media/cases/site-alterdata-experience-mobile.mp4',
@@ -575,7 +563,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
         desktop: '/media/cases/site-alterdata-experience-desktop.mp4',
         mobile: '/media/cases/site-alterdata-experience-mobile.mp4',
         poster: '/media/cases/site-alterdata-experience-poster.webp',
-        caption: 'Hero com vídeo ambiente, pilares do evento e contadores de impacto',
+        caption: 'Hero com vídeo ambiente e pilares do evento itinerante',
         aspect: 16 / 9,
       },
       {
@@ -596,7 +584,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'eContador Sollo × Alterdata',
     category: 'alterdata-saas',
     categoryLabel: 'Plataforma',
-    tagline: 'Plataforma inteligente que conecta escritórios contábeis e clientes.',
+    tagline: 'Plataforma que conecta escritórios contábeis e clientes (CLT Alterdata).',
     liveUrl: 'https://econtadorsollo.com.br/',
     screenshot: imgEcontadorSollo,
     sceneImage: sceneEcontadorSollo,
@@ -606,7 +594,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     shaderAccentRgb: [0.85, 0.35, 0.42],
     headline: 'Plataforma eContador Sollo',
     introParagraphs: [
-      'O eContador Sollo transforma a rotina dos escritórios contábeis conectando escritório e clientes em um único ambiente inteligente — compatível com todos os sistemas do mercado.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. O site apresenta o eContador Sollo, uma plataforma criada para conectar escritórios contábeis e seus clientes em um único ambiente de atendimento, documentos e automações.',
     ],
     highlights: [
       {
@@ -621,7 +609,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
       },
     ],
     closingParagraph:
-      'Design funcional orientado à clareza de produto, simplificando uma plataforma robusta em uma narrativa direta.',
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software, simplificando os módulos da plataforma em uma narrativa direta.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'UIkit', 'Joomla', 'YOOtheme'],
     videoDesktop: '/media/cases/site-econtador-sollo-desktop.mp4',
     videoMobile: '/media/cases/site-econtador-sollo-mobile.mp4',
@@ -657,7 +645,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'Contabil Day × Alterdata',
     category: 'eventos',
     categoryLabel: 'Evento',
-    tagline: 'Hub digital do Maior Evento Contábil do Brasil no ExpoMag RJ.',
+    tagline: 'Hub digital oficial do evento contábil no ExpoMag RJ (CLT Alterdata).',
     liveUrl: 'https://contabilday.com/',
     screenshot: imgContabilDay,
     sceneImage: sceneContabilDay,
@@ -665,15 +653,15 @@ export const PROJECTS: ProjectCaseDetail[] = [
     isAlterdataAttribution: true,
     cardGradient: { from: '#0A0A0A', via: '#122038', to: '#0A0A0A' },
     shaderAccentRgb: [0.42, 0.68, 0.96],
-    headline: 'Contábil Day — Maior Evento Contábil do Brasil',
+    headline: 'Contábil Day — Evento Contábil no Rio de Janeiro',
     introParagraphs: [
-      'O portal oficial do Contábil Day centraliza a divulgação, os grandes nomes do palco e o ecossistema de patrocinadores de um encontro de mais de 1.000 participantes sediado no ExpoMag, Rio de Janeiro.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. É o portal oficial do Contábil Day, criado para centralizar a divulgação, os palestrantes, a programação e os patrocinadores do evento realizado no ExpoMag, Rio de Janeiro.',
     ],
     highlights: [
       {
         title: 'Presença de Palco & Marquee Dinâmico',
         description:
-          'Estética noturna cinematográfica com faixas tipográficas em movimento, vídeo recap e cartões de métricas (+1.000 participantes, +16 palestrantes, +10h).',
+          'Estética noturna cinematográfica com faixas tipográficas em movimento, vídeo recap e apresentação visual do palco principal.',
       },
       {
         title: 'Vitrine de Palestrantes & Patrocinadores',
@@ -682,11 +670,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
       },
     ],
     closingParagraph:
-      'Hub central de marketing e conversão conectando participantes, palestrantes e patrocinadores.',
-    metrics: [
-      { value: '+1.000', label: 'participantes presenciais' },
-      { value: '+10h', label: 'de conteúdo no palco principal' },
-    ],
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software, conectando participantes, palestrantes e patrocinadores do evento.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'Joomla', 'YOOtheme'],
     videoDesktop: '/media/cases/site-contabil-day-desktop.mp4',
     videoMobile: '/media/cases/site-contabil-day-mobile.mp4',
@@ -696,7 +680,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
         desktop: '/media/cases/site-contabil-day-desktop.mp4',
         mobile: '/media/cases/site-contabil-day-mobile.mp4',
         poster: '/media/cases/site-contabil-day-poster.webp',
-        caption: 'Hero escuro, faixas dinâmicas e indicadores do evento no Rio de Janeiro',
+        caption: 'Hero escuro, faixas dinâmicas e apresentação do evento no Rio de Janeiro',
         aspect: 16 / 9,
       },
       {
@@ -833,7 +817,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     client: 'IA Contabil Experience × Alterdata',
     category: 'eventos',
     categoryLabel: 'Evento & IA',
-    tagline: 'Divulgação e vendas do evento de Inteligência Artificial na contabilidade.',
+    tagline: 'Divulgação e inscrições do evento de IA aplicada à contabilidade (CLT Alterdata).',
     liveUrl: 'https://www.contabilxp.com.br/',
     screenshot: imgContabilIa,
     sceneImage: sceneContabilIa,
@@ -843,7 +827,7 @@ export const PROJECTS: ProjectCaseDetail[] = [
     shaderAccentRgb: [0.35, 0.72, 0.96],
     headline: 'IA Contabil Experience — O Futuro da Contabilidade',
     introParagraphs: [
-      'Projetado para ser o principal canal de divulgação e inscrições do evento de Inteligência Artificial aplicada ao setor contábil, reunindo lideranças do Grupo Alterdata, workshops hands-on e urgência de conversão.',
+      'Projeto desenvolvido por mim atuando como desenvolvedor web CLT na Alterdata Software. Página criada para divulgação e inscrições do evento de Inteligência Artificial aplicada ao setor contábil, reunindo lideranças do Grupo Alterdata, workshops hands-on e programação completa.',
     ],
     highlights: [
       {
@@ -854,11 +838,11 @@ export const PROJECTS: ProjectCaseDetail[] = [
       {
         title: 'Cronograma Hands-On & Conversão',
         description:
-          'Grade completa por horário, contador regressivo, vagas limitadas e área dedicada a patrocinadores.',
+          'Grade completa por horário, contador regressivo, informações de inscrição e área dedicada a patrocinadores.',
       },
     ],
     closingParagraph:
-      'Página de vendas e posicionamento desenhada para comunicar claramente a revolução da IA na contabilidade.',
+      'Projeto desenvolvido durante minha atuação CLT na Alterdata Software para divulgação do evento de IA na contabilidade.',
     stack: ['HTML 5', 'CSS 3', 'JavaScript', 'Joomla', 'YOOtheme'],
     videoDesktop: '/media/cases/site-contabil-ia-desktop.mp4',
     videoMobile: '/media/cases/site-contabil-ia-mobile.mp4',

@@ -316,15 +316,22 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                   <span aria-hidden="true">↗</span>
                 </a>
 
-                {project.metrics?.map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5"
-                  >
-                    <span className="mr-2 text-[15px] font-medium text-white">{m.value}</span>
-                    <span className="text-[12px] text-[#818181]">{m.label}</span>
+                {project.isAlterdataAttribution && (
+                  <div className="rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 text-[12px] font-medium tracking-[0.04em] text-white/85">
+                    Desenvolvido trabalhando como CLT na Alterdata Software
                   </div>
-                ))}
+                )}
+
+                {!project.isAlterdataAttribution &&
+                  project.metrics?.map((m) => (
+                    <div
+                      key={m.label}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5"
+                    >
+                      <span className="mr-2 text-[15px] font-medium text-white">{m.value}</span>
+                      <span className="text-[12px] text-[#818181]">{m.label}</span>
+                    </div>
+                  ))}
               </div>
             </div>
 
