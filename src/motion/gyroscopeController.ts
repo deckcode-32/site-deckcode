@@ -11,7 +11,10 @@ interface DeviceOrientationConstructorWithPermission {
 
 const MAX_TILT_X_DEG = 22;
 const MAX_TILT_Y_DEG = 18;
-const BASELINE_DRIFT_RATE = 0.004;
+// Taxa temporal lenta de auto-recalibração (s⁻¹): segura o parallax firme enquanto
+// o usuário inclina o celular (~14s para re-centralizar gradualmente ao mudar de postura).
+const BASELINE_DRIFT_PER_SEC = 0.07;
+const ABSOLUTE_FALLBACK_DELAY_MS = 600;
 
 export function isCoarseMobileDevice(): boolean {
   if (typeof window === 'undefined') return false;
@@ -87,14 +90,19 @@ function getOrientationConstructor(): DeviceOrientationConstructorWithPermission
 export class GyroscopeController {
   private started = false;
   private listening = false;
+  private listeningAbsolute = false;
+  private receivedStandardEvent = false;
   private hasBaseline = false;
   private baseX = 0;
   private baseY = 0;
+  private lastMappedX = 0;
+  private lastMappedY = 0;
   private targetX = 0;
   private targetY = 0;
   private prevTargetX = 0;
   private prevTargetY = 0;
   private rafId = 0;
+  private absoluteFallbackTimer: number | null = null;
   private prevTime = 0;
 
   public start(): void {
@@ -201,11 +209,19 @@ export class GyroscopeController {
   }
 
   public stop(): void {
-    if (!this.started && !this.listening) return;
+    if (!this.started && !this.listening && !this.listeningAbsolute) return;
     if (typeof window !== 'undefined') {
       window.removeEventListener('deviceorientation', this.onOrientation as EventListener);
+      window.removeEventListener(
+        'deviceorientationabsolute',
+        this.onAbsoluteOrientation as EventListener,
+      );
       window.removeEventListener('orientationchange', this.handleOrientationChange);
       window.removeEventListener('touchmove', this.handleTouchFallback);
+    }
+    if (this.absoluteFallbackTimer !== null) {
+      window.clearTimeout(this.absoluteFallbackTimer);
+      this.absoluteFallbackTimer = null;
     }
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);
@@ -213,6 +229,8 @@ export class GyroscopeController {
     }
     this.started = false;
     this.listening = false;
+    this.listeningAbsolute = false;
+    this.receivedStandardEvent = false;
     this.hasBaseline = false;
     this.targetX = 0;
     this.targetY = 0;
@@ -229,9 +247,24 @@ export class GyroscopeController {
   private attachSensorListener(): void {
     if (this.listening || typeof window === 'undefined') return;
     this.listening = true;
+    this.receivedStandardEvent = false;
     window.addEventListener('deviceorientation', this.onOrientation as EventListener, {
       passive: true,
     });
+
+    // Fallback para builds Android/WebView onde apenas deviceorientationabsolute emite leituras
+    if ('ondeviceorientationabsolute' in window && !this.listeningAbsolute) {
+      this.absoluteFallbackTimer = window.setTimeout(() => {
+        this.absoluteFallbackTimer = null;
+        if (!this.started || this.receivedStandardEvent || this.listeningAbsolute) return;
+        this.listeningAbsolute = true;
+        window.addEventListener(
+          'deviceorientationabsolute',
+          this.onAbsoluteOrientation as EventListener,
+          { passive: true },
+        );
+      }, ABSOLUTE_FALLBACK_DELAY_MS);
+    }
   }
 
   private handleOrientationChange = () => {
@@ -248,9 +281,49 @@ export class GyroscopeController {
   };
 
   private onOrientation = (e: DeviceOrientationEventWithPermission) => {
+    this.processOrientationEvent(e, false);
+  };
+
+  private onAbsoluteOrientation = (e: DeviceOrientationEventWithPermission) => {
+    if (this.receivedStandardEvent) return;
+    this.processOrientationEvent(e, true);
+  };
+
+  private processOrientationEvent(
+    e: DeviceOrientationEventWithPermission,
+    isAbsoluteFallback: boolean,
+  ): void {
     if (!Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
 
+    // Ignora evento sintético inicial (0, 0, 0) emitido por alguns Android WebViews antes do sensor real
+    if (
+      !this.hasBaseline &&
+      e.beta === 0 &&
+      e.gamma === 0 &&
+      (e.alpha === 0 || e.alpha === null || e.alpha === undefined)
+    ) {
+      return;
+    }
+
+    if (!isAbsoluteFallback) {
+      this.receivedStandardEvent = true;
+      if (this.absoluteFallbackTimer !== null) {
+        window.clearTimeout(this.absoluteFallbackTimer);
+        this.absoluteFallbackTimer = null;
+      }
+      if (this.listeningAbsolute && typeof window !== 'undefined') {
+        this.listeningAbsolute = false;
+        window.removeEventListener(
+          'deviceorientationabsolute',
+          this.onAbsoluteOrientation as EventListener,
+        );
+      }
+    }
+
     const mapped = mapOrientationToAxes(e.beta as number, e.gamma as number, getScreenAngle());
+    this.lastMappedX = mapped.x;
+    this.lastMappedY = mapped.y;
+
     if (!this.hasBaseline) {
       this.baseX = mapped.x;
       this.baseY = mapped.y;
@@ -269,10 +342,6 @@ export class GyroscopeController {
     const dx = shortestAngleDelta(mapped.x, this.baseX);
     const dy = shortestAngleDelta(mapped.y, this.baseY);
 
-    // Recalibração lenta ergonômica para mudanças naturais de postura (sentado -> deitado)
-    this.baseX += dx * BASELINE_DRIFT_RATE;
-    this.baseY += dy * BASELINE_DRIFT_RATE;
-
     this.prevTargetX = this.targetX;
     this.prevTargetY = this.targetY;
     this.targetX = softNormalizeTilt(dx, MAX_TILT_X_DEG);
@@ -288,7 +357,7 @@ export class GyroscopeController {
       worldState.gyroActive = true;
       notifyWorldChange();
     }
-  };
+  }
 
   private tick = () => {
     if (!this.started) return;
@@ -297,6 +366,17 @@ export class GyroscopeController {
     const now = performance.now();
     const dt = Math.min(0.05, Math.max(0.001, (now - this.prevTime) / 1000));
     this.prevTime = now;
+
+    // Auto-recalibração temporal (independente de Hz do sensor: 60Hz, 120Hz, etc.)
+    if (this.hasBaseline) {
+      const driftAlpha = 1 - Math.exp(-BASELINE_DRIFT_PER_SEC * dt);
+      const dx = shortestAngleDelta(this.lastMappedX, this.baseX);
+      const dy = shortestAngleDelta(this.lastMappedY, this.baseY);
+      this.baseX += dx * driftAlpha;
+      this.baseY += dy * driftAlpha;
+      this.targetX = softNormalizeTilt(shortestAngleDelta(this.lastMappedX, this.baseX), MAX_TILT_X_DEG);
+      this.targetY = softNormalizeTilt(shortestAngleDelta(this.lastMappedY, this.baseY), MAX_TILT_Y_DEG);
+    }
 
     const alpha = 1 - Math.exp(-10 * dt);
     worldState.gyroX += (this.targetX - worldState.gyroX) * alpha;

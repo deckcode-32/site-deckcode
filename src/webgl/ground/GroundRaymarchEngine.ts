@@ -216,9 +216,9 @@ export class GroundRaymarchEngine {
     const targetTint = worldState.caseOpen ? 0.45 : 0;
     this.caseTint += (targetTint - this.caseTint) * Math.min(1, dt * 5.5);
 
-    const gyroUvX = -this.gyroX * 0.16;
-    const gyroUvY = this.gyroY * 0.14;
-    const gyroDepthBoost = worldState.gyroActive || isCoarse ? 0.042 : 0.025;
+    const gyroUvX = -this.gyroX * 0.22;
+    const gyroUvY = this.gyroY * 0.18;
+    const gyroDepthBoost = worldState.gyroActive || isCoarse ? 0.048 : 0.025;
 
     this.material.uniforms.uTile.value = 1.2 * zoomScale;
     this.material.uniforms.uTilt.value = worldState.caseOpen ? 0.08 : tiltRad;

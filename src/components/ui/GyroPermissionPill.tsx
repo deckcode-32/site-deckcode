@@ -33,7 +33,7 @@ export function GyroPermissionPill() {
       type="button"
       onClick={handleEnable}
       aria-label="Ativar efeito parallax 3D por giroscópio"
-      className="orc-glass ui-micro fixed bottom-5 left-6 z-[9500] flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-white/85 hover:text-white"
+      className="orc-glass ui-micro fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-5 z-[9500] flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-white/85 hover:text-white"
     >
       <svg
         viewBox="0 0 16 16"

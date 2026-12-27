@@ -135,8 +135,10 @@ describe('GyroscopeController lifecycle', () => {
     expect(worldState.gyroPermission).toBe('granted');
     expect(worldState.gyroActive).toBe(false);
 
-    // Empty Android/desktop first event
+    // Empty Android/desktop first event and synthetic all-zero reading
     dispatchOrientation(null, null);
+    expect(worldState.gyroActive).toBe(false);
+    dispatchOrientation(0, 0);
     expect(worldState.gyroActive).toBe(false);
 
     // Resting posture (user holding phone at beta = 48°)
@@ -155,10 +157,39 @@ describe('GyroscopeController lifecycle', () => {
 
     nowSpy.mockRestore();
 
-    expect(worldState.gyroX).toBeGreaterThan(0.35);
-    expect(worldState.gyroY).toBeGreaterThan(0.35);
+    expect(worldState.gyroX).toBeGreaterThan(0.55);
+    expect(worldState.gyroY).toBeGreaterThan(0.55);
     expect(worldState.gyroX).toBeLessThan(1);
     expect(worldState.gyroY).toBeLessThan(1);
+  });
+
+  it('retains tilt strength across high-frequency events using time-based baseline drift', () => {
+    mockMatchMedia({ coarse: true, reduced: false });
+    const rafCallbacks: FrameRequestCallback[] = [];
+    window.requestAnimationFrame = vi.fn((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+
+    let fakeNow = 2000;
+    const nowSpy = vi.spyOn(performance, 'now').mockImplementation(() => fakeNow);
+
+    gyroController.start();
+    dispatchOrientation(45, 0);
+
+    // Simulate 120Hz sensor firing 120 events over 1 second while holding tilt at gamma = 22°
+    for (let i = 0; i < 60; i++) {
+      dispatchOrientation(45, 22);
+      dispatchOrientation(45, 22);
+      fakeNow += 16.6;
+      const cb = rafCallbacks.pop();
+      if (cb) cb(fakeNow);
+    }
+
+    nowSpy.mockRestore();
+
+    // Old per-event drift (0.004/event) would lose ~38%+ of tilt at 120Hz; time-based drift keeps > 0.68
+    expect(worldState.gyroX).toBeGreaterThan(0.68);
   });
 
   it('handles iOS requestPermission granted and denied flows', async () => {
