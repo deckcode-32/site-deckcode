@@ -10,7 +10,7 @@ interface SeoHeadProps {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const DEFAULT_OG_IMAGE = `${BRAND.domain}/og-deckcode.jpg`;
+const DEFAULT_OG_IMAGE = `${BRAND.domain}/og-deckcode.jpg?v=2`;
 const DEFAULT_OG_ALT = 'DeckCode — Sites Imersivos, WebGL 3D e Engenharia Digital';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
