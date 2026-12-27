@@ -191,6 +191,9 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
     if (!open || !rootRef.current) return;
     const root = rootRef.current;
 
+    const lenis = getMainLenis();
+    lenis?.stop();
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (viewRef.current === 'credits') {
@@ -277,6 +280,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('pointermove', onPointerMove);
+      lenis?.start();
       ctx.revert();
     };
   }, [open, animateClose]);
@@ -429,10 +433,12 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Menu de Ferramentas e Créditos DeckCode"
-      className="fixed inset-0 z-[9600] flex flex-col overflow-y-auto bg-[#030406] text-white lg:overflow-hidden"
+      data-lenis-prevent
+      style={{ WebkitOverflowScrolling: 'touch' }}
+      className="fixed inset-0 z-[9600] flex flex-col overflow-y-auto overscroll-contain touch-pan-y bg-[#030406] text-white lg:overflow-hidden"
     >
       {/* Top Bar (mirroring official logo left · centered tagline · white pill button right) */}
-      <div className="relative z-20 flex shrink-0 items-center justify-between px-4 py-3.5 md:px-6 md:py-4">
+      <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between bg-[#030406]/88 px-4 py-3.5 backdrop-blur-md md:px-6 md:py-4 lg:static lg:bg-transparent lg:backdrop-blur-none">
         <button
           type="button"
           data-menu-header
@@ -474,7 +480,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
       </div>
 
       {/* Main Split Fullscreen Bento Area */}
-      <div className="relative flex flex-1 flex-col gap-3.5 px-4 pb-4 lg:grid lg:grid-cols-[minmax(280px,28.5%)_1fr] lg:gap-4 lg:overflow-hidden lg:px-5 lg:pb-5">
+      <div className="relative flex shrink-0 flex-col gap-3.5 px-4 pb-8 lg:grid lg:flex-1 lg:grid-cols-[minmax(280px,28.5%)_1fr] lg:gap-4 lg:overflow-hidden lg:px-5 lg:pb-5">
         {/* Atmospheric Moonlit Steel-Blue + Champagne-Peach Ambient Bleed Behind Bento Gaps */}
         <div
           ref={ambientGlowRef}
@@ -615,11 +621,11 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
         </aside>
 
         {/* Right Column — 3-Row Isometric Bento Grid (or smooth Credits subview!) */}
-        <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+        <div className="relative z-10 flex flex-col lg:min-h-0 lg:flex-1">
           {view === 'menu' ? (
             <div
               ref={bentoGridRef}
-              className="grid flex-1 grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-rows-[1fr_1.08fr_1fr] lg:gap-4"
+              className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:flex-1 lg:grid-rows-[1fr_1.08fr_1fr] lg:gap-4"
             >
               {BENTO_TOOLS.map((item) => {
                 const isWide = item.span === 'wide';
