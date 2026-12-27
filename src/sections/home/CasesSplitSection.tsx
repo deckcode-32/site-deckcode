@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { DeckCodeMark } from '@/components/ui/DeckCodeLogo';
 import { ShaderSurface } from '@/components/shader/ShaderSurface';
 import { DeckCodeWave3D } from '@/components/three/DeckCodeWave3D';
+import { BRAND } from '@/data/brand';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -183,7 +184,7 @@ export function CasesSplitSection() {
                   <DotMatrixIcon />
                   <div>
                     <p className="tabular-nums text-xl font-light leading-none text-white">
-                      4+ <span className="text-xs text-[#BAC0DD]">anos</span>
+                      {BRAND.yearsExperience} <span className="text-xs text-[#BAC0DD]">anos</span>
                     </p>
                     <p className="mt-1 text-[10px] text-[#9DA3BB]">
                       construindo sites e plataformas web

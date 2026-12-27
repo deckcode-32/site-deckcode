@@ -2,13 +2,22 @@
  * Dados oficiais da marca DeckCode extraídos de https://deckcode.com.br/
  * Paths SVG preservados literalmente de logo-deckcode.svg e favicon.svg.
  */
+export const CAREER_START_YEAR = 2021;
+
+export function getYearsOfExperience(now: Date = new Date()): number {
+  return Math.max(5, now.getFullYear() - CAREER_START_YEAR);
+}
+
+const currentYearsOfExperience = getYearsOfExperience();
+
 export const BRAND = {
   name: 'DeckCode',
   wordmark: 'deckCode',
   founder: 'Caio Moura',
   role: 'Desenvolvedor Web & Fundador da DeckCode',
   companyExperience: 'Alterdata Software',
-  yearsExperience: '4+',
+  careerStartYear: CAREER_START_YEAR,
+  yearsExperience: `${currentYearsOfExperience}+`,
   domain: 'https://deckcode.com.br',
   email: 'contato@deckcode.com.br',
   location: 'Teresópolis, RJ — Brasil',
@@ -18,7 +27,7 @@ export const BRAND = {
   heroDescription:
     'Desenvolvo sites que refletem sua essência e apresentam seu trabalho de forma clara e profissional. Cada detalhe é pensado para que suas ideias ganhem vida online com personalidade e propósito.',
   aboutParagraphs: [
-    'Sou programador web com mais de 4 anos de experiência no desenvolvimento de soluções digitais. Atualmente, atuo na Alterdata Software como desenvolvedor web, contribuindo para projetos que exigem qualidade, inovação e eficiência.',
+    `Sou programador web com mais de ${currentYearsOfExperience} anos de experiência no desenvolvimento de soluções digitais. Atualmente, atuo na Alterdata Software como desenvolvedor web, contribuindo para projetos que exigem qualidade, inovação e eficiência.`,
     'Além disso, sou fundador da DeckCode, empresa especializada na criação de sites modernos e funcionais, onde ajudo empresas e profissionais a se destacarem no meio digital.',
     'Minha paixão pela programação vai além do código: gosto de transformar ideias em experiências digitais que realmente fazem a diferença.',
   ],

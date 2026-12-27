@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { BRAND } from '@/data/brand';
 import { CLIENT_MARKS } from '@/data/projects';
 import { audioEngine } from '@/audio/DeckCodeAudioEngine';
 import { setCursorMode } from '@/motion/worldState';
@@ -10,7 +11,7 @@ const IMPACT_MILESTONES = [
   { metric: '21', label: 'empreendimentos · BPWL' },
   { metric: '238', label: 'ossos 3D · Korpus' },
   { metric: 'CLT', label: 'Alterdata Software' },
-  { metric: '4+ anos', label: 'engenharia web' },
+  { metric: `${BRAND.yearsExperience} anos`, label: 'engenharia web' },
   { metric: '100%', label: 'sites sob medida' },
 ];
 
