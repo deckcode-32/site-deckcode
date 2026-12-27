@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { DECKCODE_MARK_PATHS } from '@/data/brand';
 import { EASES } from '@/motion/eases';
 import { audioEngine } from '@/audio/DeckCodeAudioEngine';
+import { gyroController } from '@/motion/gyroscopeController';
 import { notifyWorldChange, worldState } from '@/motion/worldState';
 
 interface PreloaderScreenProps {
@@ -233,6 +234,9 @@ export function PreloaderScreen({ assetProgress, onComplete }: PreloaderScreenPr
   const handleEnableSound = () => {
     audioEngine.unlock();
     audioEngine.setMuted(false);
+    if (worldState.gyroNeedsPermission && worldState.gyroPermission === 'prompt') {
+      void gyroController.requestPermission();
+    }
     if (!soundHiddenRef.current && soundLineRef.current) {
       soundHiddenRef.current = true;
       gsap.to(soundLineRef.current, {

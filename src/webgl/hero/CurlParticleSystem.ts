@@ -348,6 +348,7 @@ export class CurlParticleSystem {
       floorDrop: number;
       fade: number;
       lightFade: number;
+      gyroTilt?: { x: number; y: number; vel: number };
     },
   ): void {
     const stepDt = Math.min(0.035, Math.max(0.004, dt));
@@ -368,6 +369,10 @@ export class CurlParticleSystem {
     const lx = params.logoPos.x;
     const ly = params.logoPos.y;
     const lz = params.logoPos.z;
+    const gyroX = params.gyroTilt?.x ?? 0;
+    const gyroY = params.gyroTilt?.y ?? 0;
+    const gyroVel = params.gyroTilt?.vel ?? 0;
+    const hasGyroImpulse = Math.abs(gyroX) + Math.abs(gyroY) > 0.001;
 
     for (let i = 0; i < this.count; i++) {
       const o = i * 3;
@@ -428,9 +433,22 @@ export class CurlParticleSystem {
         swirlY = (dmx / dMouse) * sFactor;
       }
 
-      const impX = (tx - px) * attractStr + this.tmpCurl.x * curlStr + swirlX;
-      const impY = (ty - py) * attractStr + this.tmpCurl.y * curlStr + swirlY;
-      const impZ = (tz - pz) * attractStr + this.tmpCurl.z * curlStr;
+      let impX = (tx - px) * attractStr + this.tmpCurl.x * curlStr + swirlX;
+      let impY = (ty - py) * attractStr + this.tmpCurl.y * curlStr + swirlY;
+      let impZ = (tz - pz) * attractStr + this.tmpCurl.z * curlStr;
+
+      // Mobile gyroscope depth-layered volumetric parallax & subtle tilt swirl
+      if (hasGyroImpulse) {
+        const depthLayer = 0.55 + Math.max(0, Math.min(1.65, (pz + 3.4) / 3.8));
+        impX += gyroX * (1.35 + hx * 1.05) * depthLayer * oneMinusRush;
+        impY += -gyroY * (1.05 + hy * 0.85) * depthLayer * oneMinusRush;
+        impZ += gyroX * (hz - 0.5) * 0.45 * oneMinusRush;
+        if (gyroVel > 0.05) {
+          const vSwirl = gyroVel * 0.9 * dirSign * oneMinusRush;
+          impX += -dmy * vSwirl * 0.35;
+          impY += dmx * vSwirl * 0.35;
+        }
+      }
 
       vx = vx * inertia + impX * stepDt * 0.25;
       vy = vy * inertia + impY * stepDt * 0.25;
@@ -443,10 +461,10 @@ export class CurlParticleSystem {
         vy += (dmy / dMouse) * push;
       }
 
-      // Soft speed cap keeps trails silky & unhurried during fast mouse flicks
+      // Soft speed cap keeps trails silky & unhurried during fast mouse flicks or tilts
       const vMag = Math.hypot(vx, vy, vz);
-      if (vMag > 0.38 && rush < 0.05) {
-        const cap = 0.38 / vMag;
+      if (vMag > 0.42 && rush < 0.05) {
+        const cap = 0.42 / vMag;
         vx *= cap;
         vy *= cap;
         vz *= cap;

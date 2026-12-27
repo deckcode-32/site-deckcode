@@ -34,7 +34,7 @@ export function SeoPromptsPage() {
         path="/ferramentas/chat-gpt"
       />
 
-      <section className="min-h-screen bg-[#0C1016] pt-32 pb-20">
+      <section className="min-h-screen bg-transparent pt-32 pb-20">
         <div className="mx-auto max-w-[1160px] px-5 md:px-8">
           <Link
             to="/ferramentas"
@@ -77,7 +77,7 @@ export function SeoPromptsPage() {
           </div>
 
           {/* Input Configuration Card */}
-          <div className="mt-8 rounded-[24px] border border-[#BAC0DD]/16 bg-[#121821] p-6 sm:p-8">
+          <div className="mt-8 rounded-[24px] border border-[#BAC0DD]/16 bg-[#121821]/82 p-6 backdrop-blur-md sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2 className="text-base font-bold text-white">
                 Informações do conteúdo
@@ -146,7 +146,7 @@ export function SeoPromptsPage() {
               return (
                 <div
                   key={tpl.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#BAC0DD]/14 bg-[#121821] p-5"
+                  className="flex flex-col justify-between rounded-2xl border border-[#BAC0DD]/14 bg-[#121821]/82 p-5 backdrop-blur-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">

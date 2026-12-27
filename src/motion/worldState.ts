@@ -1,6 +1,7 @@
 export type PageZone = 'hero' | 'content' | 'work' | 'contact';
 export type ActiveOverlay = null | 'credits' | 'showreel' | 'case';
 export type CursorMode = 'default' | 'ring' | 'case' | 'hidden';
+export type GyroPermissionState = 'idle' | 'prompt' | 'granted' | 'denied' | 'unsupported';
 
 export interface MorphRect {
   left: number;
@@ -34,6 +35,17 @@ export interface WorldState {
   lastPointerMoveMs: number;
   cursorMode: CursorMode;
   cursorLabel: string;
+
+  // Gyroscope (mobile parallax)
+  gyroSupported: boolean;
+  gyroNeedsPermission: boolean;
+  gyroPermission: GyroPermissionState;
+  gyroActive: boolean;
+  gyroX: number; // -1..1 left..right
+  gyroY: number; // -1..1 forward/up..back/down
+  gyroVel: number; // 0..1 angular energy
+  touchFallbackX: number; // -1..1 smooth mobile fallback before gyro activation
+  touchFallbackY: number;
 
   // Interactive WebGL states
   clothIn: number; // 0..1
@@ -86,6 +98,16 @@ export const worldState: WorldState = {
   lastPointerMoveMs: 0,
   cursorMode: 'default',
   cursorLabel: '',
+
+  gyroSupported: false,
+  gyroNeedsPermission: false,
+  gyroPermission: 'idle',
+  gyroActive: false,
+  gyroX: 0,
+  gyroY: 0,
+  gyroVel: 0,
+  touchFallbackX: 0,
+  touchFallbackY: 0,
 
   clothIn: 0,
   activeClothId: null,

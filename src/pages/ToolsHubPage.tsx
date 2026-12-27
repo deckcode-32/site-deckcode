@@ -19,7 +19,7 @@ export function ToolsHubPage() {
         path="/ferramentas"
       />
 
-      <section className="border-b border-white/10 bg-[#0A0A0A] pt-24 pb-16">
+      <section className="border-b border-white/10 bg-transparent pt-24 pb-16">
         <div className="mx-auto max-w-6xl px-6">
           <p className="ui-micro mb-4 text-white/55">UTILITÁRIOS DECKCODE</p>
           <h1 className="copy-xl text-white">Ferramentas Gratuitas</h1>
@@ -30,7 +30,7 @@ export function ToolsHubPage() {
         </div>
       </section>
 
-      <section className="bg-[#0A0A0A] py-16">
+      <section className="bg-transparent py-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {TOOLS.map((tool) => {

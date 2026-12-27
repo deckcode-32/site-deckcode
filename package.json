@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "media:textures": "node scripts/generate-webgl-textures.mjs",
     "media:capture": "node scripts/capture-portfolio-videos.mjs",
-    "media:reel": "node scripts/build-showreel.mjs"
+    "media:reel": "node scripts/build-showreel.mjs",
+    "media:story": "node scripts/story-video/capture-home.mjs && node scripts/story-video/render-story.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

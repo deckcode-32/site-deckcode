@@ -10,7 +10,7 @@ export function NotFoundPage() {
         title="Página não encontrada (404)"
         description="A página solicitada não foi encontrada no site da DeckCode."
       />
-      <section className="flex min-h-[75vh] flex-col items-center justify-center bg-[#0C1016] px-5 pt-24 text-center">
+      <section className="flex min-h-[75vh] flex-col items-center justify-center bg-transparent px-5 pt-24 text-center">
         <DeckCodeMark size={56} />
         <p className="mt-5 text-sm font-semibold tracking-widest text-[#38BDF8] uppercase">
           Erro 404

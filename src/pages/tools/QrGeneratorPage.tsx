@@ -163,7 +163,7 @@ export function QrGeneratorPage() {
         path="/ferramentas/gerador-qr-code"
       />
 
-      <section className="min-h-screen bg-[#0C1016] pt-32 pb-20">
+      <section className="min-h-screen bg-transparent pt-32 pb-20">
         <div className="mx-auto max-w-[1160px] px-5 md:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
@@ -194,7 +194,7 @@ export function QrGeneratorPage() {
 
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Controls Column */}
-            <div className="space-y-5 rounded-[24px] border border-[#BAC0DD]/16 bg-[#121821] p-6 sm:p-8 lg:col-span-7">
+            <div className="space-y-5 rounded-[24px] border border-[#BAC0DD]/16 bg-[#121821]/82 p-6 backdrop-blur-md sm:p-8 lg:col-span-7">
               <div>
                 <label htmlFor="qr-url" className="block text-xs font-semibold text-[#BAC0DD] uppercase">
                   URL ou Texto *
@@ -325,7 +325,7 @@ export function QrGeneratorPage() {
             </div>
 
             {/* Live Preview & Export Column */}
-            <div className="flex flex-col justify-between rounded-[24px] border border-[#38BDF8]/30 bg-[#121821] p-6 sm:p-8 lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-[24px] border border-[#38BDF8]/30 bg-[#121821]/82 p-6 backdrop-blur-md sm:p-8 lg:col-span-5">
               <div>
                 <h2 className="text-base font-bold text-white">Pré-visualização</h2>
                 <div className="mt-5 flex min-h-[290px] items-center justify-center rounded-2xl border border-[#BAC0DD]/14 bg-[radial-gradient(#243040_1px,transparent_1px)] [background-size:16px_16px] p-6">
@@ -400,7 +400,7 @@ export function QrGeneratorPage() {
 
           {/* History Drawer Panel */}
           {historyOpen && (
-            <div className="mt-8 rounded-2xl border border-[#BAC0DD]/16 bg-[#121821] p-6">
+            <div className="mt-8 rounded-2xl border border-[#BAC0DD]/16 bg-[#121821]/82 p-6 backdrop-blur-md">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold text-white">Histórico recente</h2>
                 {history.length > 0 && (

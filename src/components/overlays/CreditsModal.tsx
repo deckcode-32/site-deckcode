@@ -6,7 +6,7 @@ import { BRAND } from '@/data/brand';
 import { EASES } from '@/motion/eases';
 import { audioEngine } from '@/audio/DeckCodeAudioEngine';
 import { getMainLenis } from '@/hooks/useDualLenis';
-import { setCursorMode } from '@/motion/worldState';
+import { setCursorMode, worldState } from '@/motion/worldState';
 import { DeckCodeWordmark } from '@/components/ui/DeckCodeLogo';
 import { buildWhatsAppUrl } from '@/services/whatsapp';
 import { renderQrToDataUrl } from '@/services/qrExporter';
@@ -268,6 +268,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
       : null;
 
     const onPointerMove = (e: PointerEvent) => {
+      if (worldState.gyroActive) return;
       const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
       const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
       glowX?.(nx * 46);
@@ -277,9 +278,21 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
+    const syncGyroGlow = () => {
+      if (!worldState.gyroActive) return;
+      const gx = worldState.gyroX;
+      const gy = worldState.gyroY;
+      glowX?.(gx * 52);
+      glowY?.(gy * 38);
+      sideX?.(gx * -32);
+      sideY?.(gy * -26);
+    };
+    gsap.ticker.add(syncGyroGlow);
+
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('pointermove', onPointerMove);
+      gsap.ticker.remove(syncGyroGlow);
       lenis?.start();
       ctx.revert();
     };

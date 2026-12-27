@@ -106,7 +106,7 @@ export function TimeTrackerPage() {
         path="/ferramentas/marcador-de-ponto"
       />
 
-      <section className="min-h-screen bg-[#0C1016] pt-32 pb-20">
+      <section className="min-h-screen bg-transparent pt-32 pb-20">
         <div className="mx-auto max-w-[1040px] px-5 md:px-8">
           <Link
             to="/ferramentas"
@@ -126,7 +126,7 @@ export function TimeTrackerPage() {
                 rápida em planilha CSV.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#38BDF8]/30 bg-[#121821] px-5 py-3 text-right">
+            <div className="rounded-2xl border border-[#38BDF8]/30 bg-[#121821]/82 px-5 py-3 text-right backdrop-blur-md">
               <span className="block text-xs text-[#9DA3BB]">Total acumulado</span>
               <span className="tabular-nums text-xl font-bold text-[#38BDF8]">
                 {formatSeconds(totalTrackedSeconds)}
@@ -135,7 +135,7 @@ export function TimeTrackerPage() {
           </div>
 
           {/* Stopwatch Panel */}
-          <div className="mt-8 rounded-[26px] border border-[#BAC0DD]/16 bg-[#121821] p-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10">
+          <div className="mt-8 rounded-[26px] border border-[#BAC0DD]/16 bg-[#121821]/82 p-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-10">
             <div
               aria-live="polite"
               className="tabular-nums bg-gradient-to-b from-white to-[#BAC0DD] bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-7xl"
@@ -258,7 +258,7 @@ export function TimeTrackerPage() {
           </div>
 
           {/* Records Table */}
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#BAC0DD]/14 bg-[#121821]">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#BAC0DD]/14 bg-[#121821]/82 backdrop-blur-md">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-[#BAC0DD]/12 bg-[#0E131B] text-xs font-semibold text-[#9DA3BB] uppercase">

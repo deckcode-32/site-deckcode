@@ -46,6 +46,8 @@ export class HeroSceneEngine {
 
   // Smoothed kinetic states matching orchestrated.nl's spring inertia
   private mouseSmoothed = new THREE.Vector2(0.5, 0.5);
+  private gyroSmoothed = new THREE.Vector2(0, 0);
+  private activeMoonDir = new THREE.Vector3(-0.46, 0.38, -0.80).normalize();
   private mouseAttractor = new THREE.Vector3(0, 0.5, -0.5);
   private raycaster = new THREE.Raycaster();
   private ndcVec = new THREE.Vector2();
@@ -232,10 +234,32 @@ export class HeroSceneEngine {
       return;
     }
 
-    // Smooth frame-rate-independent mouse tracking so particles follow gracefully without twitching
+    // Smooth frame-rate-independent gyroscope / mobile fallback tracking
+    const isCoarseViewport = !worldState.pointerFine;
+    const useGyro = worldState.gyroActive;
+    const targetGx = useGyro
+      ? worldState.gyroX
+      : isCoarseViewport
+        ? worldState.touchFallbackX * 0.55
+        : 0;
+    const targetGy = useGyro
+      ? worldState.gyroY
+      : isCoarseViewport
+        ? worldState.touchFallbackY * 0.55
+        : 0;
+    const gyroAlpha = 1 - Math.exp(-7.5 * dt);
+    this.gyroSmoothed.x += (targetGx - this.gyroSmoothed.x) * gyroAlpha;
+    this.gyroSmoothed.y += (targetGy - this.gyroSmoothed.y) * gyroAlpha;
+    const gx = this.gyroSmoothed.x;
+    const gy = this.gyroSmoothed.y;
+
+    // Smooth frame-rate-independent mouse tracking (or gyro/mobile fallback mapping for 3D raycaster)
     const mouseAlpha = 1 - Math.exp(-8.0 * dt);
-    this.mouseSmoothed.x += (worldState.cursorNx - this.mouseSmoothed.x) * mouseAlpha;
-    this.mouseSmoothed.y += (worldState.cursorNy - this.mouseSmoothed.y) * mouseAlpha;
+    const hasMobileTilt = useGyro || (isCoarseViewport && (Math.abs(gx) > 0.002 || Math.abs(gy) > 0.002));
+    const targetNx = hasMobileTilt ? Math.max(0.06, Math.min(0.94, 0.5 + gx * 0.44)) : worldState.cursorNx;
+    const targetNy = hasMobileTilt ? Math.max(0.08, Math.min(0.92, 0.5 + gy * 0.40)) : worldState.cursorNy;
+    this.mouseSmoothed.x += (targetNx - this.mouseSmoothed.x) * mouseAlpha;
+    this.mouseSmoothed.y += (targetNy - this.mouseSmoothed.y) * mouseAlpha;
 
     const hoverTarget = worldState.logoHovered && p < 0.45 && !overlayNeedsHero ? 1 : 0;
     this.hoverX += (hoverTarget - this.hoverX) * Math.min(1, 10 * dt);
@@ -278,16 +302,32 @@ export class HeroSceneEngine {
 
     // Position pulls back on intro (3.85 -> 6.15), then arcs UP & BACK on scroll (5.25, 9.25)
     const baseCamZ = THREE.MathUtils.lerp(3.85, 6.15, introEase);
-    const camX = Math.sin(mouseYaw) * 1.15;
-    const camY = THREE.MathUtils.lerp(-0.22, 5.25, camEase) + this.creditsLift * 0.65;
-    const camZ = THREE.MathUtils.lerp(baseCamZ, 9.25, camEase);
+    const camX = Math.sin(mouseYaw) * 1.15 + gx * 1.48 * damp;
+    const camY = THREE.MathUtils.lerp(-0.22, 5.25, camEase) + this.creditsLift * 0.65 - gy * 0.52 * damp;
+    const camZ = THREE.MathUtils.lerp(baseCamZ, 9.25, camEase) + Math.abs(gx) * 0.25 * damp;
     this.camera.position.set(camX, camY, camZ);
+    if (hasMobileTilt) {
+      this.camera.up.set(gx * 0.045 * damp, 1, 0).normalize();
+    } else {
+      this.camera.up.set(0, 1, 0);
+    }
 
     // LookAt swings cleanly from horizon/logo (0, 0.45, -0.9) -> straight down onto rocky valley floor (0, -1.65, 8.95)
-    const lookY = THREE.MathUtils.lerp(0.45 + this.creditsLift * 0.95, -1.65, camEase) - mousePitch * 1.4;
+    const lookX = gx * 0.32 * damp;
+    const lookY =
+      THREE.MathUtils.lerp(0.45 + this.creditsLift * 0.95, -1.65, camEase) -
+      mousePitch * 1.4 -
+      gy * 0.45 * damp;
     const lookZ = THREE.MathUtils.lerp(-0.9, 8.95, camEase);
-    this.camera.lookAt(0, lookY, lookZ);
+    this.camera.lookAt(lookX, lookY, lookZ);
     this.camera.updateMatrixWorld();
+
+    // Subtle lunar parallax so moonlight & cliff specular shift physically when tilting mobile device
+    this.activeMoonDir
+      .set(-0.46 + gx * 0.14 * damp, 0.38 - gy * 0.10 * damp, -0.80)
+      .normalize();
+    this.skyMat.uniforms.uMoonDir.value.copy(this.activeMoonDir);
+    this.terrainMat.uniforms.uMoonDir.value.copy(this.activeMoonDir);
 
     // Compute 3D Mouse Attractor raycast point so particles swirl organically around the cursor!
     this.ndcVec.set(this.mouseSmoothed.x * 2 - 1, -(this.mouseSmoothed.y * 2 - 1));
@@ -296,9 +336,10 @@ export class HeroSceneEngine {
     this.mouseAttractor.copy(this.raycaster.ray.origin).addScaledVector(this.raycaster.ray.direction, rayDepth);
 
     // Update 3D DeckCode Logo with exact flip-in leap from Scene.json (y: -0.95 -> 0.52, scaleZ: 0.09 -> 1, 3D tilt settle)
+    const logoX = -gx * 0.24 * damp;
     const logoLeapY = THREE.MathUtils.lerp(-0.65, 0.52, flipEase) + Math.sin(t * 0.85) * 0.045 * introEase;
     const logoY = logoLeapY + this.creditsLift * 1.38;
-    this.logoObj.group.position.set(0, logoY, -0.9);
+    this.logoObj.group.position.set(logoX, logoY, -0.9);
     const introS = THREE.MathUtils.lerp(0.32, 1.0, flipEase);
     const sx = introS * (1 + 0.1 * this.hoverX) * (1 - this.creditsLift * 0.1);
     const sy = introS * (1 + 0.1 * this.hoverY) * (1 - this.creditsLift * 0.1);
@@ -306,8 +347,8 @@ export class HeroSceneEngine {
     this.logoObj.group.scale.set(sx, sy, sz);
     const introSpinX = (1 - flipEase) * 1.12;
     const introSpinY = (1 - flipEase) * -0.58;
-    this.logoObj.group.rotation.y = (this.mouseSmoothed.x - 0.5) * 0.22 * damp + introSpinY;
-    this.logoObj.group.rotation.x = (this.mouseSmoothed.y - 0.5) * 0.12 * damp + introSpinX;
+    this.logoObj.group.rotation.y = (this.mouseSmoothed.x - 0.5) * 0.22 * damp + gx * 0.32 * damp + introSpinY;
+    this.logoObj.group.rotation.x = (this.mouseSmoothed.y - 0.5) * 0.12 * damp + gy * 0.22 * damp + introSpinX;
 
     this.logoObj.material.uniforms.uTime.value = t;
     this.logoObj.material.uniforms.uHover.value = this.hoverX;
@@ -328,7 +369,7 @@ export class HeroSceneEngine {
     this.terrainMat.uniforms.uTransitionProgress.value = camEase;
     this.terrainMat.uniforms.uWorldBright.value =
       introFade * (1 - smoothstep(0.76, 1.0, p) * 0.18) * (1 - this.creditsLift * 0.38);
-    this.terrainMat.uniforms.uLogoPos.value.set(0, logoY, -0.9);
+    this.terrainMat.uniforms.uLogoPos.value.set(logoX, logoY, -0.9);
     this.terrainMat.uniforms.uMouseLightPos.value.set(this.mouseAttractor.x, -0.5, this.mouseAttractor.z);
 
     // Update Sky
@@ -347,6 +388,7 @@ export class HeroSceneEngine {
       floorDrop,
       fade: particleFade,
       lightFade: particleLightFade,
+      gyroTilt: { x: gx, y: gy, vel: worldState.gyroVel },
     });
 
     // Pass 1: Render Linear HDR 3D Scene into HalfFloat RT

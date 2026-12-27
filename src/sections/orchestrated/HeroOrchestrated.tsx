@@ -96,6 +96,25 @@ export function HeroOrchestrated({ ready, onOpenShowreel }: HeroOrchestratedProp
         pinnedRef.current.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
       }
 
+      // Subtle GPU foreground counter-parallax on mobile gyroscope
+      if (worldState.gyroActive && opacity > 0.02) {
+        const gx = worldState.gyroX;
+        const gy = worldState.gyroY;
+        if (reelBtnRef.current) {
+          reelBtnRef.current.style.transform = `translate3d(${(-gx * 10).toFixed(2)}px, ${(gy * 7).toFixed(2)}px, 0)`;
+        }
+        if (wordsWrapRef.current) {
+          wordsWrapRef.current.style.transform = `translate3d(${(-gx * 14).toFixed(2)}px, ${(gy * 5).toFixed(2)}px, 0)`;
+        }
+      } else {
+        if (reelBtnRef.current && reelBtnRef.current.style.transform) {
+          reelBtnRef.current.style.transform = '';
+        }
+        if (wordsWrapRef.current && wordsWrapRef.current.style.transform) {
+          wordsWrapRef.current.style.transform = '';
+        }
+      }
+
       if (ctx) {
         ctx.clearRect(0, 0, 32, 45);
         if (opacity > 0.02) {

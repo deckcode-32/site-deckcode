@@ -24,6 +24,7 @@ export const GROUND_FRAG = /* glsl */ `
   uniform vec2 uResolution;
   uniform vec2 uOffset;
   uniform vec2 uLight;       // cursor normalized 0..1 (x right, y top->bottom converted)
+  uniform vec2 uGyro;        // mobile gyroscope tilt -1..1 for POM texture & light parallax
   uniform float uTile;
   uniform float uTilt;       // Exact orchestrated.nl perspective tilt (60° -> 0° top-down handoff!)
   uniform float uDepth;
@@ -71,8 +72,8 @@ export const GROUND_FRAG = /* glsl */ `
     // Base tiled UV with continuous scroll drift matching orchestrated.nl
     vec2 baseUv = tiltedCoord * uTile + uOffset;
 
-    // Parallax occlusion raymarching through heightfield
-    vec3 viewDir = normalize(vec3(centered.x, centered.y, -uEye));
+    // Parallax occlusion raymarching through heightfield (uGyro tilts viewing angle for real 3D relief!)
+    vec3 viewDir = normalize(vec3(centered.x + uGyro.x * 0.58, centered.y - uGyro.y * 0.48, -uEye));
     float layerStep = 1.0 / float(uSteps);
     vec2 deltaUv = (viewDir.xy / max(0.25, -viewDir.z)) * uDepth * layerStep;
 
@@ -131,14 +132,14 @@ export const GROUND_FRAG = /* glsl */ `
     // Warm cursor spotlight attenuation & GGX-like specular
     float radialAtten = exp(-dot(lightUv - hitUv, lightUv - hitUv) / max(0.002, uLightRadius * uLightRadius * 2.2));
     float ndl = max(0.0, dot(N, L));
-    vec3 V = normalize(vec3(-centered * 0.6, 1.0));
+    vec3 V = normalize(vec3(-centered * 0.6 - vec2(uGyro.x * 0.35, -uGyro.y * 0.30), 1.0));
     vec3 H = normalize(L + V);
     float spec = pow(max(0.0, dot(N, H)), mix(56.0, 6.0, rough)) * (1.0 - rough) * uSpecular;
 
     vec3 cursorLantern = uLightColor * (ndl * 1.15 + spec * 1.45) * radialAtten * uLightIntensity * shadow;
 
-    // Moonlit steel-blue ambient grazing light from upper-left (gives that blue shadow contrast!)
-    vec3 moonDir = normalize(vec3(-0.55, 0.45, 0.7));
+    // Moonlit steel-blue ambient grazing light shifting with mobile gyroscope angle
+    vec3 moonDir = normalize(vec3(-0.55 + uGyro.x * 0.38, 0.45 - uGyro.y * 0.32, 0.7));
     float ndlMoon = max(0.0, dot(N, moonDir));
     float edgeMask = clamp(length(centered) * 0.95 + 0.35, 0.25, 1.25);
     vec3 moonAmbient = uSky * (0.28 + ndlMoon * 0.85) * uAmbient * edgeMask * (0.55 + 0.45 * hitH);
