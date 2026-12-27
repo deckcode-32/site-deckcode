@@ -235,17 +235,20 @@ export class HeroSceneEngine {
     }
 
     // Smooth frame-rate-independent gyroscope / mobile fallback tracking
+    // Gentle ambient sway runs immediately on mobile before gyro permission is granted
     const isCoarseViewport = !worldState.pointerFine;
     const useGyro = worldState.gyroActive;
+    const idleSwayX = isCoarseViewport ? Math.sin(t * 0.48) * 0.16 : 0;
+    const idleSwayY = isCoarseViewport ? Math.cos(t * 0.36) * 0.1 : 0;
     const targetGx = useGyro
       ? worldState.gyroX
       : isCoarseViewport
-        ? worldState.touchFallbackX * 0.55
+        ? Math.max(-1, Math.min(1, worldState.touchFallbackX * 0.55 + idleSwayX))
         : 0;
     const targetGy = useGyro
       ? worldState.gyroY
       : isCoarseViewport
-        ? worldState.touchFallbackY * 0.55
+        ? Math.max(-1, Math.min(1, worldState.touchFallbackY * 0.55 + idleSwayY))
         : 0;
     const gyroAlpha = 1 - Math.exp(-7.5 * dt);
     this.gyroSmoothed.x += (targetGx - this.gyroSmoothed.x) * gyroAlpha;

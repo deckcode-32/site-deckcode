@@ -103,6 +103,8 @@ export class GyroscopeController {
   private prevTargetY = 0;
   private rafId = 0;
   private absoluteFallbackTimer: number | null = null;
+  private permissionInFlight: Promise<boolean> | null = null;
+  private waitingForGesture = false;
   private prevTime = 0;
 
   public start(): void {
@@ -143,6 +145,7 @@ export class GyroscopeController {
       worldState.gyroSupported = true;
       worldState.gyroNeedsPermission = true;
       worldState.gyroPermission = 'prompt';
+      this.attachFirstGestureListener();
       notifyWorldChange();
       return;
     }
@@ -177,9 +180,15 @@ export class GyroscopeController {
       return Promise.resolve(true);
     }
 
-    return OrientationCtor.requestPermission()
+    if (this.permissionInFlight) {
+      return this.permissionInFlight;
+    }
+
+    const req = OrientationCtor.requestPermission()
       .then((result) => {
+        this.permissionInFlight = null;
         if (result === 'granted') {
+          this.detachFirstGestureListener();
           worldState.gyroPermission = 'granted';
           worldState.gyroNeedsPermission = false;
           this.recalibrate();
@@ -187,17 +196,21 @@ export class GyroscopeController {
           notifyWorldChange();
           return true;
         }
+        this.detachFirstGestureListener();
         worldState.gyroPermission = 'denied';
         worldState.gyroNeedsPermission = false;
         notifyWorldChange();
         return false;
       })
       .catch(() => {
-        worldState.gyroPermission = 'denied';
-        worldState.gyroNeedsPermission = false;
-        notifyWorldChange();
+        this.permissionInFlight = null;
+        // NotAllowedError pode ocorrer se o gesto não for aceito pelo Safari; mantém o listener
+        // para que o próximo toque real do usuário possa solicitar novamente.
         return false;
       });
+
+    this.permissionInFlight = req;
+    return req;
   }
 
   public recalibrate(): void {
@@ -227,11 +240,13 @@ export class GyroscopeController {
       cancelAnimationFrame(this.rafId);
       this.rafId = 0;
     }
+    this.detachFirstGestureListener();
     this.started = false;
     this.listening = false;
     this.listeningAbsolute = false;
     this.receivedStandardEvent = false;
     this.hasBaseline = false;
+    this.permissionInFlight = null;
     this.targetX = 0;
     this.targetY = 0;
     this.prevTargetX = 0;
@@ -242,6 +257,28 @@ export class GyroscopeController {
     worldState.gyroVel = 0;
     worldState.touchFallbackX = 0;
     worldState.touchFallbackY = 0;
+  }
+
+  private handleFirstGesture = () => {
+    if (!worldState.gyroNeedsPermission || worldState.gyroPermission !== 'prompt') {
+      this.detachFirstGestureListener();
+      return;
+    }
+    void this.requestPermission();
+  };
+
+  private attachFirstGestureListener(): void {
+    if (this.waitingForGesture || typeof window === 'undefined') return;
+    this.waitingForGesture = true;
+    window.addEventListener('touchend', this.handleFirstGesture, { capture: true, passive: true });
+    window.addEventListener('click', this.handleFirstGesture, { capture: true, passive: true });
+  }
+
+  private detachFirstGestureListener(): void {
+    if (!this.waitingForGesture || typeof window === 'undefined') return;
+    this.waitingForGesture = false;
+    window.removeEventListener('touchend', this.handleFirstGesture, { capture: true });
+    window.removeEventListener('click', this.handleFirstGesture, { capture: true });
   }
 
   private attachSensorListener(): void {
