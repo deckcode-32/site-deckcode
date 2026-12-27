@@ -1,0 +1,179 @@
+import * as THREE from 'three';
+import { GROUND_FRAG, GROUND_VERT } from './ground.glsl';
+import { worldState } from '@/motion/worldState';
+
+/**
+ * Fullscreen Fixed WebGL2 Parallax Raymarching Ground Engine (`GroundCanvas`)
+ * replicating orchestrated.nl's cursor-lit dark moonlit rocky relief behind Manifesto,
+ * Collaborations, Selected Work, and surrounding the opened Case Modal.
+ */
+export class GroundRaymarchEngine {
+  private renderer: THREE.WebGLRenderer;
+  private scene: THREE.Scene;
+  private camera: THREE.OrthographicCamera;
+  private material: THREE.ShaderMaterial;
+  private geometry: THREE.PlaneGeometry;
+  private textures: THREE.Texture[] = [];
+
+  private rafId = 0;
+  private prevTime = performance.now();
+  private disposed = false;
+
+  // Smoothed lantern & presence states
+  private lightX = 0.62;
+  private lightY = 0.52;
+  private lightMotion = 0;
+  private presence = 0;
+  private caseTint = 0;
+
+  constructor(canvas: HTMLCanvasElement) {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const isCoarse = !window.matchMedia('(pointer: fine)').matches || width < 768;
+
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      alpha: false,
+      powerPreference: 'high-performance',
+    });
+    this.renderer.setPixelRatio(dpr);
+    this.renderer.setSize(width, height, false);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const loader = new THREE.TextureLoader();
+    const resTag = isCoarse ? '1k' : '2k';
+    const loadWrap = (url: string) => {
+      const tex = loader.load(url);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      this.textures.push(tex);
+      return tex;
+    };
+
+    const albedoTex = loadWrap(`/assets/webgl/rocks_col_${resTag}.webp`);
+    const roughTex = loadWrap(`/assets/webgl/rocks_rough_${resTag}.webp`);
+    const heightTex = loadWrap(`/assets/webgl/rocks_height_${resTag}.webp`);
+
+    this.geometry = new THREE.PlaneGeometry(2, 2);
+    this.material = new THREE.ShaderMaterial({
+      vertexShader: GROUND_VERT,
+      fragmentShader: GROUND_FRAG,
+      uniforms: {
+        uAlbedo: { value: albedoTex },
+        uRough: { value: roughTex },
+        uHeight: { value: heightTex },
+        uResolution: { value: new THREE.Vector2(width, height) },
+        uOffset: { value: new THREE.Vector2(0.37, 0) },
+        uLight: { value: new THREE.Vector2(0.62, 0.48) },
+        // Exact orchestrated.nl tE / tI uniform values + perspective pullback tilt
+        uTile: { value: 1.2 },
+        uTilt: { value: (60 * Math.PI) / 180 },
+        uDepth: { value: 0.025 },
+        uBump: { value: 19.0 },
+        uShadow: { value: 0.19 },
+        uShadowK: { value: 6.5 },
+        uEye: { value: 0.25 },
+        uLightHeight: { value: 0.1167 },
+        uLightRadius: { value: 0.24 },
+        uLightIntensity: { value: 2.8 },
+        // Warm peach lantern #ffcbc7 linearized
+        uLightColor: { value: new THREE.Color('#ffcbc7') },
+        // Exact nocturnal moonlit steel-blue linear tint tj
+        uSky: { value: new THREE.Vector3(0.045369, 0.164025, 0.342225) },
+        uAmbient: { value: 1.54 },
+        uExposure: { value: 0.72 },
+        uSpecular: { value: 0.45 },
+        uPresence: { value: 0 },
+        uTint: { value: new THREE.Vector4(59 / 255, 69 / 255, 90 / 255, 0) },
+        uSteps: { value: isCoarse ? 12 : 20 },
+      },
+    });
+
+    this.scene.add(new THREE.Mesh(this.geometry, this.material));
+    window.addEventListener('resize', this.handleResize);
+    this.rafId = requestAnimationFrame(this.loop);
+  }
+
+  private handleResize = () => {
+    if (this.disposed) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    this.renderer.setPixelRatio(dpr);
+    this.renderer.setSize(w, h, false);
+    this.material.uniforms.uResolution.value.set(w, h);
+  };
+
+  private loop = () => {
+    if (this.disposed) return;
+    this.rafId = requestAnimationFrame(this.loop);
+
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - this.prevTime) / 1000));
+    this.prevTime = now;
+
+    const vh = Math.max(1, window.innerHeight);
+    // Early warm-up so GroundRaymarchEngine is ALREADY visible & illuminated before Hero cross-dissolves!
+    const c = worldState.scrollY / vh;
+    const veilAlpha = Math.max(0, Math.min(1, (worldState.heroProgress - 0.28) / 0.44));
+    const smoothVeil = veilAlpha * veilAlpha * (3 - 2 * veilAlpha);
+    const nearFooterFade = worldState.scrollProgress > 0.88 ? 1 - (worldState.scrollProgress - 0.88) / 0.12 : 1;
+    const targetPresence = worldState.caseOpen ? 0.92 : smoothVeil * Math.max(0.28, nearFooterFade);
+
+    this.presence += (targetPresence - this.presence) * Math.min(1, dt * 8.5);
+
+    const pbT = Math.max(0, Math.min(1, (c - 0.42) / 1.15));
+    const pbEase = 1 - Math.pow(1 - pbT, 3); // cubic ease-out
+    const zoomScale = 1.8 + (1.0 - 1.8) * pbEase; // 1.8 -> 1.0
+    const tiltRad = (60 * (1 - pbEase) * Math.PI) / 180; // 60° angled -> 0° flat top-down!
+
+    // Smooth decelerating drift continuing the Hero camera's forward pitch motion
+    const driftCurve = 0.36 * (c + (1 - Math.pow(1 - pbT, 4)) * 0.42);
+
+    // Smooth cursor lantern follow (`lightFollow: 0.14`)
+    const targetLx = worldState.pointerInside ? worldState.cursorNx : 0.58;
+    const targetLy = worldState.pointerInside ? 1.0 - worldState.cursorNy : 0.48;
+    const dx = targetLx - this.lightX;
+    const dy = targetLy - this.lightY;
+    this.lightX += dx * Math.min(1, dt * 8.5);
+    this.lightY += dy * Math.min(1, dt * 8.5);
+
+    const moveEnergy = Math.min(1, Math.hypot(dx, dy) * 14 + worldState.cursorSpeed * 0.9);
+    this.lightMotion += (moveEnergy - this.lightMotion) * Math.min(1, dt * 5.0);
+
+    const targetTint = worldState.caseOpen ? 0.45 : 0;
+    this.caseTint += (targetTint - this.caseTint) * Math.min(1, dt * 5.5);
+
+    // Early illumination ramp so moonlit blue & warm peach cursor lantern greet the handoff seamlessly
+    const lightIn = Math.max(0, Math.min(1, (c - 0.25) / 0.65));
+    const lightInSmooth = lightIn * lightIn * (3 - 2 * lightIn);
+
+    this.material.uniforms.uTile.value = 1.2 * zoomScale;
+    this.material.uniforms.uTilt.value = worldState.caseOpen ? 0.08 : tiltRad;
+    this.material.uniforms.uOffset.value.set(0.37, -driftCurve / 1.2);
+    this.material.uniforms.uLight.value.set(this.lightX, this.lightY);
+    this.material.uniforms.uLightIntensity.value =
+      3.2 * (0.68 + 0.68 * this.lightMotion) * Math.max(worldState.caseOpen ? 0.78 : 0.55, lightInSmooth);
+    this.material.uniforms.uAmbient.value = 1.54 * Math.max(worldState.caseOpen ? 0.9 : 0.68, lightInSmooth);
+    this.material.uniforms.uPresence.value = this.presence;
+    this.material.uniforms.uTint.value.w = this.caseTint;
+
+    this.renderer.render(this.scene, this.camera);
+  };
+
+  public dispose(): void {
+    this.disposed = true;
+    cancelAnimationFrame(this.rafId);
+    window.removeEventListener('resize', this.handleResize);
+    this.geometry.dispose();
+    this.material.dispose();
+    this.textures.forEach((t) => t.dispose());
+    this.renderer.dispose();
+  }
+}

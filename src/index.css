@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Exact orchestrated.nl obsidian nocturnal palette + warm incandescent glow */
+  --color-orc-canvas: #0a0a0a;
+  --color-orc-black: #000000;
+  --color-orc-white: #ffffff;
+  --color-orc-muted: #818181;
+  --color-orc-green: #3ddc84;
+  --color-orc-warm: #ffe3d6;
+  --color-orc-sky: #17345a;
+
+  /* Preserved aliases for /ferramentas pages */
+  --color-dc-canvas: #0a0a0a;
+  --color-dc-elevated: #111111;
+  --color-dc-surface: #181818;
+  --color-dc-card: #121212;
+  --color-dc-cyan: #ffffff;
+  --color-dc-cyan-bright: #ffe3d6;
+  --color-dc-silver: #d4d4d4;
+  --color-dc-ice: #ffffff;
+  --color-dc-muted: #818181;
+  --color-dc-subtle: #666666;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0a0a0a;
+  --bg-preloader: #000000;
+  --text-primary: #ffffff;
+  --text-muted: #818181;
+  --status-available: #3ddc84;
+  --glow-warm: rgba(255, 227, 214, 0.35);
+
+  /* Exact glass variables extracted from orchestrated.nl */
+  --glass-bg: rgba(28, 28, 28, 0.6);
+  --glass-bg-active: rgba(28, 28, 28, 0.75);
+  --glass-bg-hover: rgba(48, 48, 48, 0.6);
+  --glass-bg-hover-active: rgba(48, 48, 48, 0.75);
+  --glass-outline: rgba(255, 255, 255, 0.14);
+  --glass-outline-hover: rgba(255, 255, 255, 0.22);
+  --glass-blur: 8px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  html[data-case-open="true"],
+  html[data-overlay-open="true"] {
+    overflow: hidden;
+  }
+
+  /* Custom subtle dark scrollbar matching orchestrated.nl */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.38);
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid rgba(255, 255, 255, 0.75);
+    outline-offset: 3px;
+  }
+}
+
+/* Exact orchestrated.nl fluid typography scale */
+.copy-xl {
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.copy-l {
+  font-size: clamp(1.5rem, calc(1.5rem + 1 * (100vw - 30rem) / 60), 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.copy-m {
+  font-size: clamp(1.25rem, calc(1.25rem + 0.625 * (100vw - 30rem) / 60), 1.875rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+}
+
+.copy-s {
+  font-size: clamp(1rem, calc(1rem + 0.25 * (100vw - 30rem) / 60), 1.25rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.copy-xs {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.copy-cta {
+  font-size: clamp(0.75rem, calc(0.75rem + 0.1875 * (100vw - 30rem) / 60), 0.9375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ui-micro {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Exact frosted glass capsule system */
+.orc-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-outline);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    transform 240ms ease,
+    opacity 240ms ease;
+}
+
+.orc-glass:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-outline-hover);
+}
+
+.orc-glass-active {
+  background: var(--glass-bg-active);
+  border: 1px solid var(--glass-outline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Rainbow iridescent underline on Collaborations interactive links ("marcas", "resultados") */
+.rainbow-underline {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.rainbow-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: opacity 250ms ease;
+}
+
+.rainbow-underline::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -3px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #ff7b7b 0%,
+    #ffd27d 20%,
+    #8ef6c2 42%,
+    #7ec8ff 64%,
+    #c69bff 84%,
+    #ff7b7b 100%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  filter: blur(0.4px);
+  transition: opacity 260ms ease;
+  animation: rainbowShift 2.8s linear infinite;
+}
+
+.rainbow-underline:hover::before,
+.rainbow-underline[data-active="true"]::before {
+  opacity: 1;
+}
+
+.rainbow-underline:hover::after,
+.rainbow-underline[data-active="true"]::after {
+  opacity: 0;
+}
+
+@keyframes rainbowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Pulsing emerald dot for DISPONIVEL PARA PROJETOS */
+@keyframes emeraldPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.65);
+  }
+  65% {
+    box-shadow: 0 0 0 6px rgba(61, 220, 132, 0);
+  }
+}
+
+.emerald-dot-pulse {
+  background-color: #3ddc84;
+  animation: emeraldPulse 2.2s ease-out infinite;
+}
+
+/* Marquee animation for floating Collaborations glass pill */
+@keyframes pillMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.pill-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: pillMarquee 14s linear infinite;
+}
+
+/* Split-character hero horizon flash */
+.hero-split-char {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.32);
+  transition: color 1.2s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 1.2s ease;
+  will-change: color;
+}
+
+.hero-split-char:hover {
+  color: rgba(255, 255, 255, 1);
+  text-shadow: 0 0 18px rgba(255, 227, 214, 0.75);
+  transition: color 0.06s linear, text-shadow 0.06s linear;
+}
+
+/* Legacy glass utilities preserved for /ferramentas pages */
+.dc-glass {
+  background: rgba(20, 20, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dc-glass-pill {
+  background: rgba(28, 28, 28, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.dc-glass-pill:hover {
+  background: rgba(48, 48, 48, 0.75);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
