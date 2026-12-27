@@ -10,17 +10,21 @@ const ROOT = process.cwd();
 const CASES_DIR = path.join(ROOT, 'public', 'media', 'cases');
 const OUT_DIR = path.join(ROOT, 'public', 'media');
 
-const REEL_SLUGS = [
-  'site-nf-stock',
-  'site-alterdata-experience',
-  'site-conexao-erp',
-  'site-alterdata',
-  'site-econtador-sollo',
-  'site-projetando',
-  'site-contabil-day',
-  'site-empreendimento-projetando',
-  'site-contabil-ia',
-  'site-cine-ema',
+const REEL_ENTRIES = [
+  { slug: 'site-3dop', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-korpus-geneses', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-bpwl', heroStart: 4.0, fullStart: 3.2 },
+  { slug: 'site-chronos', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-nf-stock', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-alterdata-experience', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-conexao-erp', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-alterdata', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-econtador-sollo', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-projetando', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-contabil-day', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-empreendimento-projetando', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-contabil-ia', heroStart: 1.0, fullStart: 0.5 },
+  { slug: 'site-cine-ema', heroStart: 1.0, fullStart: 0.5 },
 ];
 
 async function runFfmpeg(args) {
@@ -34,8 +38,8 @@ async function main() {
   const heroSegments = [];
   const fullSegments = [];
 
-  for (let i = 0; i < REEL_SLUGS.length; i++) {
-    const slug = REEL_SLUGS[i];
+  for (let i = 0; i < REEL_ENTRIES.length; i++) {
+    const { slug, heroStart, fullStart } = REEL_ENTRIES[i];
     const src = path.join(CASES_DIR, `${slug}-desktop.mp4`);
     try {
       await fs.access(src);
@@ -44,11 +48,11 @@ async function main() {
       continue;
     }
 
-    // 1.1s fast-cut segment for Hero inline reel (total ~11s)
+    // 0.85s fast-cut segment for Hero inline reel (14 clips -> ~11.9s)
     const hSeg = path.join(tmpDir, `hero-${i}.mp4`);
     await runFfmpeg([
-      '-ss', '1.0',
-      '-t', '1.1',
+      '-ss', String(heroStart),
+      '-t', '0.85',
       '-i', src,
       '-vf', 'scale=960:540:flags=lanczos,fps=30,format=yuv420p',
       '-c:v', 'libx264',
@@ -59,11 +63,11 @@ async function main() {
     ]);
     heroSegments.push(hSeg);
 
-    // 3.4s showcase segment for Full Showreel modal (total ~34s)
+    // 2.6s showcase segment for Full Showreel modal (14 clips -> ~36.4s)
     const fSeg = path.join(tmpDir, `full-${i}.mp4`);
     await runFfmpeg([
-      '-ss', '0.5',
-      '-t', '3.4',
+      '-ss', String(fullStart),
+      '-t', '2.6',
       '-i', src,
       '-vf', 'scale=1280:720:flags=lanczos,fps=30,format=yuv420p',
       '-c:v', 'libx264',
@@ -81,12 +85,12 @@ async function main() {
   const fullList = path.join(tmpDir, 'full.txt');
   await fs.writeFile(fullList, fullSegments.map((s) => `file '${s.replace(/\\/g, '/')}'`).join('\n'));
 
-  // Encode Hero inline reel (960x540, target <= 1.35 MB matching orchestrated.nl header_reel_edit.mp4)
+  // Encode Hero inline reel (960x540, target <= 1.4 MB matching orchestrated.nl header_reel_edit.mp4)
   const heroOut = path.join(OUT_DIR, 'hero-reel.mp4');
   await runFfmpeg([
     '-f', 'concat', '-safe', '0', '-i', heroList,
     '-c:v', 'libx264', '-profile:v', 'main', '-pix_fmt', 'yuv420p',
-    '-crf', '26', '-maxrate', '950k', '-bufsize', '1900k',
+    '-crf', '26', '-maxrate', '850k', '-bufsize', '1700k',
     '-movflags', '+faststart', '-an',
     heroOut,
   ]);

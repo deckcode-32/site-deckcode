@@ -30,7 +30,7 @@ export function PortfolioPage() {
     <>
       <SeoHead
         title="Portfólio de Sites Desenvolvidos"
-        description="Aqui você encontra os 10 sites desenvolvidos pela DeckCode, cada projeto pensado com dedicação, criatividade e foco em resultados."
+        description="Aqui você encontra os 14 sites desenvolvidos pela DeckCode, cada projeto pensado com dedicação, criatividade e foco em resultados."
         path="/portfolio"
       />
 

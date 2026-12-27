@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECTS } from '@/data/projects';
 
-describe('DeckCode 10 Portfolio Projects & Live Video Assets Integrity', () => {
-  it('contains all 10 official DeckCode portfolio projects with unique slugs', () => {
-    expect(PROJECTS).toHaveLength(10);
+describe('DeckCode 14 Portfolio Projects & Live Video Assets Integrity', () => {
+  it('contains all 14 official DeckCode portfolio projects with unique slugs', () => {
+    expect(PROJECTS).toHaveLength(14);
     const slugs = new Set(PROJECTS.map((p) => p.slug));
-    expect(slugs.size).toBe(10);
+    expect(slugs.size).toBe(14);
   });
 
   it('every project desktop/mobile MP4, poster WebP, and caseVideos exist on disk and meet performance budget', () => {

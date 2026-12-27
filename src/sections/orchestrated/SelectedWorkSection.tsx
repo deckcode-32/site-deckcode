@@ -88,7 +88,7 @@ export function SelectedWorkSection({ clothEngine, onOpenCase }: SelectedWorkSec
           </div>
           <h2 className="copy-xl mb-5 text-white">Projetos selecionados</h2>
           <p className="text-[clamp(16px,1.45vw,21px)] leading-[1.35] font-normal tracking-[-0.02em] text-[#818181]">
-            Uma seleção dos 10 sites e plataformas reais em vídeo animado. Passe o mouse para
+            Uma seleção dos 14 sites e plataformas reais em vídeo animado. Passe o mouse para
             sentir a superfície e abra cada case para explorar detalhes e gravações completas.
           </p>
         </div>

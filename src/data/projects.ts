@@ -1,7 +1,11 @@
 import type { ProjectCaseDetail, ProjectCategory } from '@/types/project';
 import type { ClientMark } from '@/types/content';
 
-// Screenshots oficiais dos 10 sites do portfólio DeckCode
+// Screenshots oficiais dos 14 sites do portfólio DeckCode
+import img3dop from '@/assets/projects/site-3dop.png';
+import imgChronos from '@/assets/projects/site-chronos.png';
+import imgKorpusGeneses from '@/assets/projects/site-korpus-geneses.png';
+import imgBpwl from '@/assets/projects/site-bpwl.png';
 import imgProjetando from '@/assets/projects/site-projetando.png';
 import imgContabilDay from '@/assets/projects/site-contabil-day.png';
 import imgEcontadorSollo from '@/assets/projects/site-econtador-sollo.png';
@@ -14,6 +18,10 @@ import imgAlterdata from '@/assets/projects/site-alterdata.png';
 import imgEmpreendimento from '@/assets/projects/site-empreendimento-projetando.png';
 
 // Cenários editoriais existentes (fallback)
+import scene3dop from '@/assets/portfolio-scenes/scene-3dop.jpg';
+import sceneChronos from '@/assets/portfolio-scenes/scene-chronos.jpg';
+import sceneKorpusGeneses from '@/assets/portfolio-scenes/scene-korpus-geneses.jpg';
+import sceneBpwl from '@/assets/portfolio-scenes/scene-bpwl.jpg';
 import sceneNfStock from '@/assets/portfolio-scenes/scene-nf-stock.jpg';
 import sceneAlterdata from '@/assets/portfolio-scenes/scene-alterdata.jpg';
 import sceneEcontadorSollo from '@/assets/portfolio-scenes/scene-econtador-sollo.jpg';
@@ -26,6 +34,10 @@ import sceneCineEma from '@/assets/portfolio-scenes/scene-cine-ema.jpg';
 import sceneEmpreendimento from '@/assets/portfolio-scenes/scene-empreendimento-projetando.jpg';
 
 // Logos oficiais dos clientes/projetos
+import logo3dop from '@/assets/clients/logo-3dop.svg';
+import logoChronos from '@/assets/clients/logo-chronos.svg';
+import logoKorpusGeneses from '@/assets/clients/logo-korpus-geneses.svg';
+import logoBpwl from '@/assets/clients/logo-bpwl.webp';
 import logoProjetando from '@/assets/clients/logo-projetando.png';
 import logoContabilDay from '@/assets/clients/logo-contabil-day.svg';
 import logoEcontadorSollo from '@/assets/clients/logo-econtador-sollo.svg';
@@ -38,13 +50,278 @@ import logoAlterdata from '@/assets/clients/logo-alterdata.svg';
 
 export const PROJECT_CATEGORIES: Array<{ id: 'all' | ProjectCategory; label: string }> = [
   { id: 'all', label: 'Todos' },
-  { id: 'alterdata-saas', label: 'Alterdata & SaaS' },
+  { id: 'alterdata-saas', label: 'SaaS & Tech' },
   { id: 'eventos', label: 'Eventos' },
   { id: 'institucional', label: 'Institucional & Imobiliário' },
   { id: 'cultura', label: 'Cultura' },
 ];
 
 export const PROJECTS: ProjectCaseDetail[] = [
+  {
+    slug: 'site-3dop',
+    title: 'Site 3DOP',
+    shortTitle: '3DOP',
+    displayLines: ['3DOP', 'Impressão 3D'],
+    client: '3DOP',
+    category: 'alterdata-saas',
+    categoryLabel: 'SaaS & 3D',
+    tagline: 'Site oficial de gestão inteligente, precificação real e produção para impressão 3D.',
+    liveUrl: 'https://3dop.com.br/',
+    screenshot: img3dop,
+    sceneImage: scene3dop,
+    clientLogo: logo3dop,
+    isAlterdataAttribution: false,
+    cardGradient: { from: '#0A0A0A', via: '#3A1E12', to: '#0A0A0A' },
+    shaderAccentRgb: [0.99, 0.61, 0.36],
+    headline: '3DOP — Gestão Estratégica para Impressão 3D',
+    introParagraphs: [
+      'O site institucional da 3DOP apresenta uma plataforma SaaS especializada em fazendas e estúdios de impressão 3D, traduzindo precisão técnica em uma experiência escura de alto impacto com cenografia WebGL 3D e simulação interativa de custos.',
+    ],
+    highlights: [
+      {
+        title: 'Hero 3D Interativo & Identidade de Alto Contraste',
+        description:
+          'Abertura com cena 3D de impressora e emblema iridescente da marca sobre fundo obsidiana com feixes quentes em âmbar.',
+      },
+      {
+        title: 'Simulação de Custo Real em Tempo Real',
+        description:
+          'Demonstração interativa de custo por grama de filamento, energia elétrica, depreciação de máquina e margem líquida em segundos.',
+      },
+      {
+        title: 'Vitrine de Telas & Fluxo Operacional',
+        description:
+          'Carrossel de recursos reais cobrindo precificação, fluxo Kanban de bancada, controle de estoque em gramas, planos e FAQ completo.',
+      },
+    ],
+    closingParagraph:
+      'Um site comercial orientado à conversão que transforma uma operação complexa de impressão 3D em uma narrativa clara e memorável.',
+    metrics: [
+      { value: 'Real-time', label: 'simulação de custo por grama' },
+      { value: '100%', label: 'foco em estúdios e fazendas 3D' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'GSAP', 'WebGL'],
+    videoDesktop: '/media/cases/site-3dop-desktop.mp4',
+    videoMobile: '/media/cases/site-3dop-mobile.mp4',
+    posterWebp: '/media/cases/site-3dop-poster.webp',
+    caseVideos: [
+      {
+        desktop: '/media/cases/site-3dop-desktop.mp4',
+        mobile: '/media/cases/site-3dop-mobile.mp4',
+        poster: '/media/cases/site-3dop-poster.webp',
+        caption: 'Hero 3D ao vivo em 3dop.com.br e simulação interativa de custo real',
+        aspect: 16 / 9,
+      },
+      {
+        desktop: '/media/cases/site-3dop-clip2-desktop.mp4',
+        mobile: '/media/cases/site-3dop-clip2-mobile.mp4',
+        poster: '/media/cases/site-3dop-clip2-poster.webp',
+        caption: 'Vitrine de recursos reais: precificação, fluxo Kanban e estoque em gramas',
+        aspect: 16 / 9,
+      },
+    ],
+    gridLayout: { align: 'left', widthClass: 'md:col-start-1 md:col-end-8', aspect: 16 / 9 },
+  },
+  {
+    slug: 'site-bpwl',
+    title: 'Site BPWL',
+    shortTitle: 'BPWL',
+    displayLines: ['BPWL', 'Incorporadora'],
+    client: 'BPWL Incorporação',
+    category: 'institucional',
+    categoryLabel: 'Imobiliário 3D',
+    tagline: 'Experiência arquitetônica com maquetes 3D interativas e portfólio de 21 empreendimentos.',
+    liveUrl: 'https://logical-aliceblue-dogfish-61.hostingersite.com/',
+    screenshot: imgBpwl,
+    sceneImage: sceneBpwl,
+    clientLogo: logoBpwl,
+    isAlterdataAttribution: false,
+    cardGradient: { from: '#0A0A0A', via: '#232833', to: '#0A0A0A' },
+    shaderAccentRgb: [0.96, 0.82, 0.48],
+    headline: 'BPWL — Incorporação e Construção em Teresópolis',
+    introParagraphs: [
+      'O novo site institucional da BPWL eleva a apresentação de empreendimentos residenciais e corporativos de alto padrão em Teresópolis/RJ, combinando tipografia monumental, estética editorial em crepúsculo e maquetes arquitetônicas 3D guiadas pelo scroll.',
+    ],
+    highlights: [
+      {
+        title: 'Hero Arquitetônico Guiado pelo Scroll',
+        description:
+          'Edifícios 3D (Bliss Homes, Summit Corporate e Botânico) emergem diante da marca BPWL desfocada com hotspots interativos e card em vidro fosco.',
+      },
+      {
+        title: 'Indicadores de Solidez & Credibilidade',
+        description:
+          'Contadores animados destacando fundação em 2006, 100% de obras entregues no prazo, 21 empreendimentos e mais de 1.000 unidades entregues.',
+      },
+      {
+        title: 'Estúdio de Maquetes 3D & Catálogo',
+        description:
+          'Grade de empreendimentos com acesso ao Estúdio 3D em tela cheia (14 a 17 pranchas por obra) e carrossel completo do portfólio.',
+      },
+    ],
+    closingParagraph:
+      'Uma vitrine imobiliária autoral que une sofisticação arquitetônica e interatividade 3D direto no navegador.',
+    metrics: [
+      { value: '21', label: 'empreendimentos no portfólio' },
+      { value: '+1.000', label: 'unidades entregues desde 2006' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js', 'WebGL'],
+    videoDesktop: '/media/cases/site-bpwl-desktop.mp4',
+    videoMobile: '/media/cases/site-bpwl-mobile.mp4',
+    posterWebp: '/media/cases/site-bpwl-poster.webp',
+    caseVideos: [
+      {
+        desktop: '/media/cases/site-bpwl-desktop.mp4',
+        mobile: '/media/cases/site-bpwl-mobile.mp4',
+        poster: '/media/cases/site-bpwl-poster.webp',
+        caption: 'Hero com edifícios 3D sobre a Serra dos Órgãos e indicadores de credibilidade',
+        aspect: 16 / 9,
+      },
+      {
+        desktop: '/media/cases/site-bpwl-clip2-desktop.mp4',
+        mobile: '/media/cases/site-bpwl-clip2-mobile.mp4',
+        poster: '/media/cases/site-bpwl-clip2-poster.webp',
+        caption: 'Grade de maquetes 3D interativas e carrossel completo de 21 projetos',
+        aspect: 16 / 9,
+      },
+    ],
+    gridLayout: {
+      align: 'right',
+      widthClass: 'md:col-start-8 md:col-end-13',
+      aspect: 16 / 10,
+      shiftClass: 'md:mt-[11vw]',
+    },
+  },
+  {
+    slug: 'site-korpus-geneses',
+    title: 'Site Korpus Geneses',
+    shortTitle: 'Korpus Geneses',
+    displayLines: ['Korpus', 'Geneses'],
+    client: 'Korpus Geneses',
+    category: 'alterdata-saas',
+    categoryLabel: 'Atlas 3D & Saúde',
+    tagline: 'Site oficial do atlas anatômico 3D interativo e simulador biomecânico no navegador.',
+    liveUrl: 'https://korpusgeneses.com.br/',
+    screenshot: imgKorpusGeneses,
+    sceneImage: sceneKorpusGeneses,
+    clientLogo: logoKorpusGeneses,
+    isAlterdataAttribution: false,
+    cardGradient: { from: '#0A0A0A', via: '#0A2538', to: '#0A0A0A' },
+    shaderAccentRgb: [0.32, 0.78, 0.96],
+    headline: 'Korpus Geneses — Atlas Anatômico 3D e Biomecânica',
+    introParagraphs: [
+      'O site da Korpus Geneses traduz tecnologia clínica e ciência do movimento em uma estética blueprint-navy luminosa, apresentando ao vivo o atlas anatômico 3D no navegador e demonstrações interativas para estudantes, personais, academias e clínicas.',
+    ],
+    highlights: [
+      {
+        title: 'Torso 3D Interativo por Camadas no Hero',
+        description:
+          'Modelo wireframe iluminado permitindo alternar em tempo real entre os sistemas Esquelético, Muscular, Órgãos e SNC e Vascular.',
+      },
+      {
+        title: 'Simulador de Máquinas em SVG a 60 FPS',
+        description:
+          'Seção interativa que permite testar exercícios com controle de velocidade e visualização das fases concêntrica e excêntrica.',
+      },
+      {
+        title: 'Gravações de Estúdio & Segmentos',
+        description:
+          'Navegação dedicada por abas mostrando camadas clínicas, gestão de academia, ficha A4 e busca rápida Ctrl+K.',
+      },
+    ],
+    closingParagraph:
+      'Uma página tecnológica e didática que comprova o valor do produto logo na primeira dobra com interatividade real.',
+    metrics: [
+      { value: '238 / 89', label: 'ossos e músculos em 3D' },
+      { value: '18', label: 'máquinas animadas em SVG' },
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'WebGL', 'GSAP'],
+    videoDesktop: '/media/cases/site-korpus-geneses-desktop.mp4',
+    videoMobile: '/media/cases/site-korpus-geneses-mobile.mp4',
+    posterWebp: '/media/cases/site-korpus-geneses-poster.webp',
+    caseVideos: [
+      {
+        desktop: '/media/cases/site-korpus-geneses-desktop.mp4',
+        mobile: '/media/cases/site-korpus-geneses-mobile.mp4',
+        poster: '/media/cases/site-korpus-geneses-poster.webp',
+        caption: 'Hero com torso 3D wireframe e troca de camadas anatômicas ao vivo',
+        aspect: 16 / 9,
+      },
+      {
+        desktop: '/media/cases/site-korpus-geneses-clip2-desktop.mp4',
+        mobile: '/media/cases/site-korpus-geneses-clip2-mobile.mp4',
+        poster: '/media/cases/site-korpus-geneses-clip2-poster.webp',
+        caption: 'Sincronização anatômica em tempo real, máquinas SVG e ficha A4',
+        aspect: 16 / 9,
+      },
+    ],
+    gridLayout: { align: 'right', widthClass: 'md:col-start-5 md:col-end-13', aspect: 16 / 9 },
+  },
+  {
+    slug: 'site-chronos',
+    title: 'Site Chronos',
+    shortTitle: 'Chronos',
+    displayLines: ['Chronos', 'Suite'],
+    client: 'Chronos',
+    category: 'alterdata-saas',
+    categoryLabel: 'SaaS & Produtividade',
+    tagline: 'Site oficial de controle de ponto inteligente, Kanban e faturamento auditável.',
+    liveUrl: 'https://chronos.dev.br/',
+    screenshot: imgChronos,
+    sceneImage: sceneChronos,
+    clientLogo: logoChronos,
+    isAlterdataAttribution: false,
+    cardGradient: { from: '#0A0A0A', via: '#092438', to: '#0A0A0A' },
+    shaderAccentRgb: [0.22, 0.74, 0.97],
+    headline: 'Chronos — Controle de Ponto, Kanban e Faturamento',
+    introParagraphs: [
+      'O site institucional da Chronos foi construído com iluminação volumétrica em azul-marinho e ciano elétrico para apresentar uma suíte de produtividade que conecta cronômetro persistente, detecção inteligente de lacunas e faturamento transparente ao cliente.',
+    ],
+    highlights: [
+      {
+        title: 'Hero com Iluminação Volumétrica & Mockup Vivo',
+        description:
+          'Apresentação imediata da proposta de valor acompanhada de painel operacional interativo com indicadores em tempo real.',
+      },
+      {
+        title: 'Apontamento Inteligente & Mandala de Módulos',
+        description:
+          'Alternância entre Cronômetro na Tarefa e detecção automática de brechas sem sobreposição, além de engrenagem interativa do ecossistema.',
+      },
+      {
+        title: 'Simulador de ROI & Governança',
+        description:
+          'Controles deslizantes que calculam a margem recuperada conforme o tamanho da equipe e o valor médio da hora trabalhada.',
+      },
+    ],
+    closingParagraph:
+      'Uma vitrine SaaS direta e interativa que transforma governança de horas em ganho financeiro mensurável.',
+    metrics: [
+      { value: '+35%', label: 'margem recuperada destacada' },
+      { value: '100%', label: 'horas auditáveis e imutáveis' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Canvas', 'WebGL'],
+    videoDesktop: '/media/cases/site-chronos-desktop.mp4',
+    videoMobile: '/media/cases/site-chronos-mobile.mp4',
+    posterWebp: '/media/cases/site-chronos-poster.webp',
+    caseVideos: [
+      {
+        desktop: '/media/cases/site-chronos-desktop.mp4',
+        mobile: '/media/cases/site-chronos-mobile.mp4',
+        poster: '/media/cases/site-chronos-poster.webp',
+        caption: 'Hero volumétrico e demonstração do painel operacional Chronos',
+        aspect: 16 / 9,
+      },
+      {
+        desktop: '/media/cases/site-chronos-clip2-desktop.mp4',
+        mobile: '/media/cases/site-chronos-clip2-mobile.mp4',
+        poster: '/media/cases/site-chronos-clip2-poster.webp',
+        caption: 'Apontamento inteligente de lacunas, métricas e mandala do ecossistema',
+        aspect: 16 / 9,
+      },
+    ],
+    gridLayout: { align: 'left', widthClass: 'md:col-start-1 md:col-end-9', aspect: 16 / 9 },
+  },
   {
     slug: 'site-nf-stock',
     title: 'Site nf-stock',
@@ -661,6 +938,10 @@ export const PROJECTS: ProjectCaseDetail[] = [
 ];
 
 export const CLIENT_MARKS: ClientMark[] = [
+  { id: '3dop', name: '3DOP', logoUrl: logo3dop, projectSlug: 'site-3dop' },
+  { id: 'bpwl', name: 'BPWL', logoUrl: logoBpwl, projectSlug: 'site-bpwl' },
+  { id: 'korpus-geneses', name: 'Korpus Geneses', logoUrl: logoKorpusGeneses, projectSlug: 'site-korpus-geneses' },
+  { id: 'chronos', name: 'Chronos', logoUrl: logoChronos, projectSlug: 'site-chronos' },
   { id: 'alterdata', name: 'Alterdata', logoUrl: logoAlterdata, projectSlug: 'site-alterdata', isAlterdata: true },
   { id: 'nf-stock', name: 'nf-stock', logoUrl: logoNfStock, projectSlug: 'site-nf-stock', isAlterdata: true },
   { id: 'econtador', name: 'eContador Sollo', logoUrl: logoEcontadorSollo, projectSlug: 'site-econtador-sollo', isAlterdata: true },

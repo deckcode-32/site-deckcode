@@ -24,8 +24,8 @@ describe('SEO Prompt Generator Templates', () => {
 });
 
 describe('DeckCode Extracted Content & Exact Logo Integrity', () => {
-  it('includes all 10 extracted projects with valid slugs and live URLs', () => {
-    expect(PROJECTS).toHaveLength(10);
+  it('includes all 14 portfolio projects with valid slugs and live URLs', () => {
+    expect(PROJECTS).toHaveLength(14);
     for (const p of PROJECTS) {
       expect(getProjectBySlug(p.slug)?.title).toBe(p.title);
       expect(p.liveUrl.startsWith('https://')).toBe(true);

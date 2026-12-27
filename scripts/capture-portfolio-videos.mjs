@@ -152,7 +152,7 @@ async function smoothScrollTo(page, targetY, durationMs) {
   );
 }
 
-async function transcodeClip(inputPath, slug, suffix, startSec, durationSec) {
+async function transcodeClip(inputPath, slug, suffix, startSec, durationSec, posterOffsetSec = 0.4) {
   const desktopOut = path.join(OUT_DIR, `${slug}${suffix}-desktop.mp4`);
   const mobileOut = path.join(OUT_DIR, `${slug}${suffix}-mobile.mp4`);
   const posterOut = path.join(OUT_DIR, `${slug}${suffix}-poster.webp`);
@@ -195,10 +195,10 @@ async function transcodeClip(inputPath, slug, suffix, startSec, durationSec) {
     mobileOut,
   ]);
 
-  // Poster WebP from clean frame +0.4s into clip
+  // Poster WebP from clean frame +posterOffsetSec into clip
   const tmpPng = path.join(os.tmpdir(), `${slug}${suffix}-poster.png`);
   await runFfmpeg([
-    '-ss', String(startSec + 0.4),
+    '-ss', String(startSec + posterOffsetSec),
     '-i', inputPath,
     '-vframes', '1',
     '-vf', 'scale=1280:720:flags=lanczos',
@@ -260,6 +260,187 @@ async function generateScrollVideoFromScreenshot(imgPath, slug, suffix, duration
 }
 
 const LIVE_RECIPES = [
+  {
+    slug: 'site-3dop',
+    url: 'https://3dop.com.br/',
+    sanitize: {},
+    extraWaitMs: 4200, // Wait for 3D laser-scan preloader to complete cleanly
+    saveArchiveImages: true,
+    beforeRecord: async (page) => {
+      // Wait up to 4.5s until preloader disappears if still visible
+      await page
+        .waitForFunction(
+          () => !/Carregando/i.test(document.body.innerText.slice(0, 300)),
+          { timeout: 4500 },
+        )
+        .catch(() => {});
+      await page.waitForTimeout(500);
+    },
+    choreography: async (page) => {
+      await page.waitForTimeout(1400);
+      // Scroll into real-time 3D printing cost simulator
+      await smoothScrollTo(page, 980, 2600);
+      await page.waitForTimeout(1000);
+      // Scrub cost slider if present
+      await page.evaluate(() => {
+        const input = document.querySelector('input[type="range"]');
+        if (input instanceof HTMLInputElement) {
+          const mid = Math.round((Number(input.min || 0) + Number(input.max || 100)) * 0.65);
+          input.value = String(mid);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+      await page.waitForTimeout(900);
+      // Scroll into Telas do Sistema + switch tabs
+      await smoothScrollTo(page, 2150, 2600);
+      await page.waitForTimeout(1100);
+      await page.evaluate(() => {
+        const tabs = Array.from(document.querySelectorAll('button')).filter((b) =>
+          /Kanban|Orçamentos|Estoque|Financeiro|Marketplace/i.test(b.textContent || ''),
+        );
+        if (tabs[1] instanceof HTMLElement) tabs[1].click();
+      });
+      await page.waitForTimeout(1300);
+      await smoothScrollTo(page, 3500, 2800);
+      await page.waitForTimeout(1200);
+      await smoothScrollTo(page, 4900, 2600);
+      await page.waitForTimeout(1400);
+    },
+    clips: [
+      { suffix: '', offset: 0.2, duration: 9.0, posterOffset: 0.6 },
+      { suffix: '-clip2', offset: 9.2, duration: 8.0, posterOffset: 1.5 },
+    ],
+  },
+  {
+    slug: 'site-chronos',
+    url: 'https://chronos.dev.br/',
+    sanitize: {},
+    extraWaitMs: 1400,
+    saveArchiveImages: true,
+    beforeRecord: async (page) => {
+      // Skip Chronos white intro splash immediately via Escape + Pular click
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.evaluate(() => {
+        const btns = Array.from(document.querySelectorAll('button, a')).filter((el) =>
+          /Pular/i.test(el.textContent || ''),
+        );
+        btns.forEach((b) => {
+          if (b instanceof HTMLElement) b.click();
+        });
+      });
+      await page.waitForTimeout(1000);
+    },
+    choreography: async (page) => {
+      await page.waitForTimeout(1400);
+      await smoothScrollTo(page, 780, 2600);
+      await page.waitForTimeout(1100);
+      await smoothScrollTo(page, 1850, 2600);
+      await page.waitForTimeout(1000);
+      // Click interactive switcher ("Apontamento Inteligente")
+      await page.evaluate(() => {
+        const btn = Array.from(document.querySelectorAll('button')).find((b) =>
+          /Apontamento Inteligente/i.test(b.textContent || ''),
+        );
+        if (btn instanceof HTMLElement) btn.click();
+      });
+      await page.waitForTimeout(1200);
+      // Scroll into ecosystem gear mandala
+      await smoothScrollTo(page, 3250, 2800);
+      await page.waitForTimeout(1300);
+      // Scroll into ROI Simulator and scrub range slider
+      await smoothScrollTo(page, 5300, 2800);
+      await page.waitForTimeout(900);
+      await page.evaluate(() => {
+        const sliders = document.querySelectorAll('input[type="range"]');
+        const first = sliders[0];
+        if (first instanceof HTMLInputElement) {
+          first.value = '18';
+          first.dispatchEvent(new Event('input', { bubbles: true }));
+          first.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+      await page.waitForTimeout(1500);
+    },
+    clips: [
+      { suffix: '', offset: 0.2, duration: 9.0, posterOffset: 0.5 },
+      { suffix: '-clip2', offset: 9.2, duration: 8.0, posterOffset: 1.5 },
+    ],
+  },
+  {
+    slug: 'site-korpus-geneses',
+    url: 'https://korpusgeneses.com.br/',
+    sanitize: {},
+    extraWaitMs: 2600,
+    saveArchiveImages: true,
+    choreography: async (page) => {
+      await page.waitForTimeout(1200);
+      // Switch 3D anatomical layers right in the Hero!
+      for (const label of ['Muscular', 'Vascular']) {
+        await page.evaluate((lbl) => {
+          const btn = Array.from(document.querySelectorAll('button')).find(
+            (b) => (b.textContent || '').trim().toLowerCase().includes(lbl.toLowerCase()),
+          );
+          if (btn instanceof HTMLElement) btn.click();
+        }, label);
+        await page.waitForTimeout(1300);
+      }
+      await smoothScrollTo(page, 950, 2600);
+      await page.waitForTimeout(1000);
+      await smoothScrollTo(page, 2150, 2600);
+      await page.waitForTimeout(1100);
+      // Scroll into interactive SVG gym machines simulator
+      await smoothScrollTo(page, 4300, 2800);
+      await page.waitForTimeout(1200);
+      await page.evaluate(() => {
+        const btn = Array.from(document.querySelectorAll('button')).find((b) =>
+          /Puxada alta|Leg press/i.test(b.textContent || ''),
+        );
+        if (btn instanceof HTMLElement) btn.click();
+      });
+      await page.waitForTimeout(1600);
+      await smoothScrollTo(page, 5600, 2600);
+      await page.waitForTimeout(1300);
+    },
+    clips: [
+      { suffix: '', offset: 0.2, duration: 9.0, posterOffset: 0.5 },
+      { suffix: '-clip2', offset: 9.2, duration: 8.0, posterOffset: 2.2 },
+    ],
+  },
+  {
+    slug: 'site-bpwl',
+    url: 'https://logical-aliceblue-dogfish-61.hostingersite.com/',
+    sanitize: {},
+    extraWaitMs: 3200,
+    saveArchiveImages: true,
+    choreography: async (page) => {
+      await page.waitForTimeout(900);
+      // Scroll smoothly to y=360 so the full 3D Summit Corporate tower rises over blurred BPWL letters!
+      await smoothScrollTo(page, 360, 2600);
+      await page.waitForTimeout(2200);
+      // Click 3D building switcher pills (Bliss -> Botânico)
+      for (const name of ['Bliss', 'Botânico']) {
+        await page.evaluate((lbl) => {
+          const btn = Array.from(document.querySelectorAll('button')).find(
+            (b) => (b.textContent || '').trim() === lbl,
+          );
+          if (btn instanceof HTMLElement) btn.click();
+        }, name);
+        await page.waitForTimeout(1500);
+      }
+      // Scroll through KPI counter strip & 2x2 Interactive 3D Maquettes grid
+      await smoothScrollTo(page, 1480, 2400);
+      await page.waitForTimeout(1000);
+      await smoothScrollTo(page, 2380, 2800);
+      await page.waitForTimeout(1400);
+      await smoothScrollTo(page, 3450, 2800);
+      await page.waitForTimeout(1500);
+    },
+    clips: [
+      { suffix: '', offset: 0.2, duration: 9.0, posterOffset: 3.6 },
+      { suffix: '-clip2', offset: 9.2, duration: 8.0, posterOffset: 2.2 },
+    ],
+  },
   {
     slug: 'site-nf-stock',
     url: 'https://nfstock.com.br/',
@@ -487,6 +668,9 @@ async function recordLiveSite(browser, recipe) {
       console.warn(`  ! Navigation warning for ${recipe.slug}: ${e.message}`);
     });
     await page.waitForTimeout(recipe.extraWaitMs ?? 2800);
+    if (recipe.beforeRecord) {
+      await recipe.beforeRecord(page);
+    }
     await sanitizePage(page, recipe.sanitize);
     await page.waitForTimeout(600);
     await sanitizePage(page, recipe.sanitize);
@@ -508,7 +692,37 @@ async function recordLiveSite(browser, recipe) {
         typeof clip.offset === 'number'
           ? cleanStartSec + clip.offset
           : cleanStartSec + Math.max(0, (clip.start ?? 2.0) - 2.0);
-      await transcodeClip(videoPath, recipe.slug, clip.suffix, startSec, clip.duration);
+      await transcodeClip(
+        videoPath,
+        recipe.slug,
+        clip.suffix,
+        startSec,
+        clip.duration,
+        clip.posterOffset ?? 0.4,
+      );
+    }
+
+    // Also save static archive screenshot + editorial scene JPG for newly added sites
+    if (recipe.saveArchiveImages) {
+      const firstClip = recipe.clips[0];
+      const baseStart =
+        typeof firstClip.offset === 'number'
+          ? cleanStartSec + firstClip.offset
+          : cleanStartSec + Math.max(0, (firstClip.start ?? 2.0) - 2.0);
+      const posterShotSec = baseStart + (firstClip.posterOffset ?? 0.4);
+      const projPng = path.join(ROOT, 'src', 'assets', 'projects', `${recipe.slug}.png`);
+      const sceneName = recipe.slug.replace(/^site-/, '');
+      const sceneJpg = path.join(ROOT, 'src', 'assets', 'portfolio-scenes', `scene-${sceneName}.jpg`);
+
+      await runFfmpeg([
+        '-ss', String(posterShotSec),
+        '-i', videoPath,
+        '-vframes', '1',
+        '-vf', 'scale=1280:720:flags=lanczos',
+        projPng,
+      ]);
+      await sharp(projPng).jpeg({ quality: 86, mozjpeg: true }).toFile(sceneJpg);
+      console.log(`  ✓ Saved archive screenshot & scene for ${recipe.slug}`);
     }
   }
 

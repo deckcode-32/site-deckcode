@@ -9,7 +9,7 @@ const IMPACT_MILESTONES = [
   { metric: '5,9 bi+', label: 'XMLs · nf-stock' },
   { metric: '1M+', label: 'usuários · Alterdata' },
   { metric: '412 mil+', label: 'empresas ativas' },
-  { metric: '10+', label: 'plataformas no ar' },
+  { metric: '14+', label: 'plataformas no ar' },
   { metric: '4+ anos', label: 'engenharia web' },
   { metric: '35+ anos', label: 'ecossistema Alterdata' },
 ];
