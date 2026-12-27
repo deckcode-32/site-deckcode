@@ -29,8 +29,8 @@ export class GroundRaymarchEngine {
   constructor(canvas: HTMLCanvasElement) {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const isCoarse = !window.matchMedia('(pointer: fine)').matches || width < 768;
+    const dpr = isCoarse ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -91,7 +91,7 @@ export class GroundRaymarchEngine {
         uSpecular: { value: 0.45 },
         uPresence: { value: 0 },
         uTint: { value: new THREE.Vector4(59 / 255, 69 / 255, 90 / 255, 0) },
-        uSteps: { value: isCoarse ? 12 : 20 },
+        uSteps: { value: isCoarse ? 8 : 20 },
       },
     });
 
@@ -104,10 +104,12 @@ export class GroundRaymarchEngine {
     if (this.disposed) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const isCoarse = !window.matchMedia('(pointer: fine)').matches || w < 768;
+    const dpr = isCoarse ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.material.uniforms.uResolution.value.set(w, h);
+    this.material.uniforms.uSteps.value = isCoarse ? 8 : 20;
   };
 
   private loop = () => {

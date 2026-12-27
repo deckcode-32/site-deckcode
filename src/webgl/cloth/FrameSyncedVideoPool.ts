@@ -116,22 +116,35 @@ export class FrameSyncedVideoPool {
 
   /**
    * Called once per visible media item per RAF frame with its current screen rect.
+   * `allowAutoPlay` lets mobile cap concurrent hardware video decoders to the most centered card.
    */
-  public syncItem(id: string, top: number, bottom: number, viewportH: number, dt: number): void {
+  public syncItem(
+    id: string,
+    top: number,
+    bottom: number,
+    viewportH: number,
+    dt: number,
+    allowAutoPlay = true,
+  ): void {
     const entry = this.entries.get(id);
     if (!entry) return;
 
-    const inPreloadWindow = top < viewportH * 2 && bottom > -viewportH;
+    const isMobile =
+      typeof window !== 'undefined' &&
+      (window.innerWidth < 768 || window.matchMedia?.('(pointer: coarse)').matches);
+    const inPreloadWindow = isMobile
+      ? top < viewportH * 1.15 && bottom > -viewportH * 0.25
+      : top < viewportH * 2 && bottom > -viewportH;
     const onScreen = top < viewportH + 40 && bottom > -40;
 
-    if (inPreloadWindow && !entry.srcChosen && entry.userState !== 'paused') {
+    if (inPreloadWindow && allowAutoPlay && !entry.srcChosen && entry.userState !== 'paused') {
       this.ensureSource(entry);
     }
 
     const shouldPlay =
       !document.hidden &&
       onScreen &&
-      (entry.userState === 'playing' || (entry.userState !== 'paused' && !this.reducedMotion));
+      (entry.userState === 'playing' || (allowAutoPlay && entry.userState !== 'paused' && !this.reducedMotion));
 
     if (shouldPlay) {
       if (entry.srcChosen && entry.video.paused) {

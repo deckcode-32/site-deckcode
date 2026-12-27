@@ -120,6 +120,7 @@ export const CLOTH_CARD_FRAG = /* glsl */ `
   uniform vec2 uPointerUv;     // pointer UV inside card (top-down 0..1)
   uniform float uHover;        // 0..1 card hovered
   uniform float uIsPortrait;
+  uniform float uFastGlass;    // 1.0 on mobile (4-tap blur), 0.0 on desktop (16-tap spiral)
 
   // In-shader Glass-in-WebGL controls ("VER CASE +" pill + circular Play/Pause progress ring)
   uniform float uShowPill;
@@ -150,8 +151,16 @@ export const CLOTH_CARD_FRAG = /* glsl */ `
     return mix(p, v, uPosterMix);
   }
 
-  // Exact 16-tap golden-angle (2.3999632) spiral glassBlur from orchestrated.nl (uGlassBlur = 8px)
+  // Exact 16-tap golden-angle (2.3999632) spiral glassBlur on desktop; fast 4-tap diamond blur on mobile
   vec3 glassBlur(vec2 uv, float blurPx) {
+    vec2 px = blurPx / max(vec2(1.0), uSize);
+    if (uFastGlass > 0.5) {
+      vec3 acc = sampleMedia(clamp(uv + vec2(px.x, 0.0), 0.002, 0.998));
+      acc += sampleMedia(clamp(uv - vec2(px.x, 0.0), 0.002, 0.998));
+      acc += sampleMedia(clamp(uv + vec2(0.0, px.y), 0.002, 0.998));
+      acc += sampleMedia(clamp(uv - vec2(0.0, px.y), 0.002, 0.998));
+      return acc * 0.25;
+    }
     vec3 acc = vec3(0.0);
     for (int i = 0; i < 16; i++) {
       float ang = float(i) * 2.3999632;

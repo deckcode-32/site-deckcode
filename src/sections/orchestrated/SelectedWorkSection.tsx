@@ -146,11 +146,13 @@ export function SelectedWorkSection({ clothEngine, onOpenCase }: SelectedWorkSec
               aria-label={`Abrir case ${project.title} — ${project.client}`}
               style={{ aspectRatio: String(project.gridLayout.aspect) }}
               onPointerEnter={(e) => {
+                if (e.pointerType === 'touch') return;
                 const { u, v } = computeHitZones(e);
                 setCursorMode('case');
                 clothEngine?.onPointerEnter(project.slug, u, v);
               }}
               onPointerMove={(e) => {
+                if (e.pointerType === 'touch') return;
                 const { u, v, pillHover, ctrlHover } = computeHitZones(e);
                 clothEngine?.onPointerMove(project.slug, u, v, pillHover, ctrlHover);
               }}

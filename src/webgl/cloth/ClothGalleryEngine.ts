@@ -93,16 +93,19 @@ export class ClothGalleryEngine {
   private disposed = false;
   private morphingId: string | null = null;
   private readonly isModalLayer: boolean;
+  private isMobileViewport: boolean;
+  private smoothedVel = 0;
 
   constructor(canvas: HTMLCanvasElement, pillLabel = 'VER CASE  +', isModalLayer = false) {
     this.isModalLayer = isModalLayer;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.isMobileViewport = w < 768 || window.matchMedia?.('(pointer: coarse)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, this.isMobileViewport ? 1.25 : 2);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !this.isMobileViewport,
       alpha: true,
       powerPreference: 'high-performance',
     });
@@ -114,8 +117,13 @@ export class ClothGalleryEngine {
     this.scene = new THREE.Scene();
     this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10);
 
-    // 32x20 mesh subdivisions give silky cloth curvature & scroll bow
-    this.sharedGeo = new THREE.PlaneGeometry(1, 1, 32, 20);
+    // 32x20 mesh subdivisions on desktop; lighter 16x10 on mobile for smooth 60fps scroll bow
+    this.sharedGeo = new THREE.PlaneGeometry(
+      1,
+      1,
+      this.isMobileViewport ? 16 : 32,
+      this.isMobileViewport ? 10 : 20,
+    );
     this.pillLabelTex = createPillLabelTexture(pillLabel);
     this.neutralClothTex = createNeutralClothTexture();
     this.darkPlaceholderTex = new THREE.DataTexture(new Uint8Array([14, 14, 16, 255]), 1, 1, THREE.RGBAFormat);
@@ -162,6 +170,7 @@ export class ClothGalleryEngine {
         uTime: { value: 0 },
         uEntryBand: { value: 0 },
         uIsPortrait: { value: config.isPortrait ? 1 : 0 },
+        uFastGlass: { value: this.isMobileViewport ? 1 : 0 },
 
         uPoster: { value: this.darkPlaceholderTex },
         uVideo: { value: pooled ? pooled.texture : this.darkPlaceholderTex },
@@ -306,9 +315,13 @@ export class ClothGalleryEngine {
     if (this.disposed) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.isMobileViewport = w < 768 || window.matchMedia?.('(pointer: coarse)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, this.isMobileViewport ? 1.25 : 2);
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
+    this.items.forEach((item) => {
+      item.material.uniforms.uFastGlass.value = this.isMobileViewport ? 1 : 0;
+    });
   };
 
   private loop = () => {
@@ -325,20 +338,43 @@ export class ClothGalleryEngine {
     const inset = Math.round(Math.min(48, Math.max(12, 0.03 * vw)));
     const modalRadius = vw >= 768 ? 16 : 12;
 
-    // Normalize Lenis scroll velocity (`velocityFull: 3200`)
-    const normVel = Math.max(-1, Math.min(1, worldState.smoothScrollVel / 2200));
+    // Normalize Lenis scroll velocity (`velocityFull: 3200`) and smooth further on mobile
+    const rawNormVel = Math.max(-1, Math.min(1, worldState.smoothScrollVel / 2200));
+    const velLerp = 1 - Math.exp(-(this.isMobileViewport ? 7.5 : 16) * dt);
+    this.smoothedVel += (rawNormVel - this.smoothedVel) * velLerp;
+    const normVel = this.isMobileViewport ? this.smoothedVel * 0.72 : this.smoothedVel;
+
+    // On mobile, compute the single visible card closest to viewport center to avoid multiple simultaneous video decoders
+    let primaryMobileVideoId: string | null = null;
+    const rects = new Map<string, DOMRect>();
+    let bestCenterDist = Number.POSITIVE_INFINITY;
+    const viewMid = vh * 0.5;
+
+    this.items.forEach((item) => {
+      const rect = item.config.element.getBoundingClientRect();
+      rects.set(item.config.id, rect);
+      if (this.isMobileViewport && item.config.videoDesktop && rect.bottom > 0 && rect.top < vh) {
+        const cardMid = (rect.top + rect.bottom) * 0.5;
+        const dist = Math.abs(cardMid - viewMid);
+        if (dist < bestCenterDist) {
+          bestCenterDist = dist;
+          primaryMobileVideoId = item.config.id;
+        }
+      }
+    });
 
     let anyClothHovered = false;
     let visibleCount = 0;
 
     this.items.forEach((item) => {
-      const rect = item.config.element.getBoundingClientRect();
+      const rect = rects.get(item.config.id)!;
       const isMorphing = item.morph > 0.002 || item.morphTarget > 0.5;
       const inView = rect.bottom > -120 && rect.top < vh + 120 && rect.width > 10 && rect.height > 10;
 
-      // Sync video streaming & decoded frame upload
+      // Sync video streaming & decoded frame upload (single active auto-playing decoder on mobile)
       if (item.config.videoDesktop) {
-        this.videoPool.syncItem(item.config.id, rect.top, rect.bottom, vh, dt);
+        const allowAuto = !this.isMobileViewport || item.config.id === primaryMobileVideoId;
+        this.videoPool.syncItem(item.config.id, rect.top, rect.bottom, vh, dt, allowAuto);
       }
 
       // Smooth morph transition (`uMorph`)
