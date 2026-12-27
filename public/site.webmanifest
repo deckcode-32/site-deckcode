@@ -1,0 +1,22 @@
+{
+  "name": "DeckCode — Sites Imersivos, WebGL 3D & Sistemas Sob Medida",
+  "short_name": "DeckCode",
+  "description": "Sites modernos, experiências WebGL 3D, animações GSAP e sistemas web sob medida por Caio Moura.",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

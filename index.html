@@ -3,41 +3,152 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeckCode — Experiências Web Imersivas, 3D &amp; Engenharia Digital</title>
+
+    <!-- Primary SEO -->
+    <title>DeckCode — Sites Imersivos, WebGL 3D &amp; Sistemas Sob Medida</title>
     <meta
       name="description"
-      content="Portfólio de Caio Moura &amp; DeckCode: sites modernos, WebGL 3D, shaders interativos, animações GSAP e sistemas web sob medida de alta performance."
+      content="Desenvolvimento de sites modernos, experiências WebGL 3D, animações GSAP e sistemas web de alta performance. Por Caio Moura — Teresópolis, RJ."
     />
-    <meta name="author" content="Caio Moura" />
+    <meta
+      name="keywords"
+      content="DeckCode, Caio Moura, criação de sites, desenvolvimento web, sites 3D, WebGL, Three.js, GSAP, landing pages, sistemas web sob medida, Teresópolis, RJ"
+    />
+    <meta name="author" content="Caio Moura — DeckCode" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="language" content="pt-BR" />
+    <meta name="geo.region" content="BR-RJ" />
+    <meta name="geo.placename" content="Teresópolis" />
     <meta name="theme-color" content="#0A0A0A" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
 
+    <link rel="canonical" href="https://deckcode.com.br/" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook, Discord, Slack) -->
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DeckCode" />
     <meta property="og:url" content="https://deckcode.com.br/" />
     <meta
       property="og:title"
-      content="DeckCode — Experiências Web Imersivas, 3D &amp; Engenharia Digital"
+      content="DeckCode — Sites Imersivos, WebGL 3D &amp; Sistemas Sob Medida"
     />
     <meta
       property="og:description"
-      content="Sites modernos, rápidos e memoráveis com WebGL2, física interativa, GSAP, design sob medida e suporte completo."
+      content="Sites modernos, rápidos e memoráveis com WebGL 3D, shaders interativos, animações GSAP e sistemas sob medida. Conheça os projetos de Caio Moura."
     />
-    <meta property="og:image" content="https://deckcode.com.br/favicon.png" />
+    <meta property="og:image" content="https://deckcode.com.br/og-deckcode.jpg" />
+    <meta property="og:image:secure_url" content="https://deckcode.com.br/og-deckcode.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="DeckCode — Sites Imersivos, WebGL 3D e Engenharia Digital sobre cenário noturno lunar"
+    />
 
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="DeckCode — Experiências Web Imersivas, 3D &amp; Engenharia Digital"
+      content="DeckCode — Sites Imersivos, WebGL 3D &amp; Sistemas Sob Medida"
     />
     <meta
       name="twitter:description"
-      content="Sites modernos, rápidos e memoráveis com WebGL2, física interativa, GSAP e suporte completo."
+      content="Sites modernos, rápidos e memoráveis com WebGL 3D, shaders interativos, animações GSAP e sistemas sob medida."
     />
+    <meta name="twitter:image" content="https://deckcode.com.br/og-deckcode.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="DeckCode — Sites Imersivos, WebGL 3D e Engenharia Digital"
+    />
+
+    <!-- Static Schema.org JSON-LD (visible to non-JS crawlers & AI engines) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://deckcode.com.br/#organization",
+            "name": "DeckCode",
+            "alternateName": "deckCode",
+            "url": "https://deckcode.com.br/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://deckcode.com.br/favicon.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://deckcode.com.br/og-deckcode.jpg",
+            "email": "contato@deckcode.com.br",
+            "telephone": "+55-21-96851-9893",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Teresópolis",
+              "addressRegion": "RJ",
+              "addressCountry": "BR"
+            },
+            "founder": { "@id": "https://deckcode.com.br/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://deckcode.com.br/#person",
+            "name": "Caio Moura",
+            "jobTitle": "Desenvolvedor Web & Fundador da DeckCode",
+            "url": "https://deckcode.com.br/",
+            "email": "contato@deckcode.com.br",
+            "worksFor": { "@id": "https://deckcode.com.br/#organization" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Teresópolis",
+              "addressRegion": "RJ",
+              "addressCountry": "BR"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://deckcode.com.br/#website",
+            "url": "https://deckcode.com.br/",
+            "name": "DeckCode",
+            "description": "Sites modernos, experiências WebGL 3D, animações GSAP e sistemas web sob medida.",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://deckcode.com.br/#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://deckcode.com.br/#service",
+            "name": "DeckCode — Desenvolvimento Web & Experiências 3D",
+            "url": "https://deckcode.com.br/",
+            "image": "https://deckcode.com.br/og-deckcode.jpg",
+            "telephone": "+55-21-96851-9893",
+            "email": "contato@deckcode.com.br",
+            "areaServed": "BR",
+            "priceRange": "$$",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Teresópolis",
+              "addressRegion": "RJ",
+              "addressCountry": "BR"
+            },
+            "serviceType": [
+              "Desenvolvimento de Sites",
+              "Landing Pages",
+              "WebGL 3D Interativo",
+              "Animações GSAP",
+              "Sistemas Web Sob Medida",
+              "Otimização SEO e Performance"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <!-- Plus Jakarta Sans (clean neo-grotesque matching Metro Sans geometry) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

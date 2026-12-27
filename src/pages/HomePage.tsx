@@ -171,8 +171,8 @@ export function HomePage({ initialCaseSlug }: { initialCaseSlug?: string } = {})
   return (
     <>
       <SeoHead
-        title="DeckCode — Experiências Web Imersivas, 3D & Engenharia Digital"
-        description="Portfólio de Caio Moura & DeckCode: sites modernos, WebGL 3D, shaders interativos, animações GSAP e sistemas web sob medida."
+        title="DeckCode — Sites Imersivos, WebGL 3D & Sistemas Sob Medida"
+        description="Desenvolvimento de sites modernos, experiências WebGL 3D, animações GSAP e sistemas web de alta performance. Por Caio Moura — Teresópolis, RJ."
         path="/"
         jsonLd={jsonLd}
       />
