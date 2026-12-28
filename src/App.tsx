@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
+import { RouteTransitionProvider } from '@/components/chrome/RouteTransitionProvider';
 import { HomePage } from '@/pages/HomePage';
 
 const ToolsHubPage = lazy(() =>
@@ -25,30 +26,28 @@ function DeepLinkCaseRoute() {
 }
 
 function RouteFallback() {
-  return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-[#0A0A0A]">
-      <div className="h-7 w-7 animate-spin rounded-full border-2 border-white/80 border-t-transparent" />
-    </div>
-  );
+  return <div className="min-h-screen bg-[#030406]" aria-hidden="true" />;
 }
 
 export function App() {
   return (
     <BrowserRouter>
-      <Layout>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/portfolio" element={<HomePage />} />
-            <Route path="/portfolio/:slug" element={<DeepLinkCaseRoute />} />
-            <Route path="/ferramentas" element={<ToolsHubPage />} />
-            <Route path="/ferramentas/marcador-de-ponto" element={<TimeTrackerPage />} />
-            <Route path="/ferramentas/chat-gpt" element={<SeoPromptsPage />} />
-            <Route path="/ferramentas/gerador-qr-code" element={<QrGeneratorPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </Layout>
+      <RouteTransitionProvider>
+        <Layout>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/portfolio" element={<HomePage />} />
+              <Route path="/portfolio/:slug" element={<DeepLinkCaseRoute />} />
+              <Route path="/ferramentas" element={<ToolsHubPage />} />
+              <Route path="/ferramentas/marcador-de-ponto" element={<TimeTrackerPage />} />
+              <Route path="/ferramentas/chat-gpt" element={<SeoPromptsPage />} />
+              <Route path="/ferramentas/gerador-qr-code" element={<QrGeneratorPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </Layout>
+      </RouteTransitionProvider>
     </BrowserRouter>
   );
 }

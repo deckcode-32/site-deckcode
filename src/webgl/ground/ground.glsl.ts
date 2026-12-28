@@ -43,6 +43,8 @@ export const GROUND_FRAG = /* glsl */ `
   uniform float uPresence;
   uniform vec4 uTint;
   uniform int uSteps;
+  uniform float uTime;
+  uniform float uAmbientWave;
 
   varying vec2 vUv;
 
@@ -138,14 +140,23 @@ export const GROUND_FRAG = /* glsl */ `
 
     vec3 cursorLantern = uLightColor * (ndl * 1.15 + spec * 1.45) * radialAtten * uLightIntensity * shadow;
 
-    // Moonlit steel-blue ambient grazing light shifting with mobile gyroscope angle
-    vec3 moonDir = normalize(vec3(-0.55 + uGyro.x * 0.38, 0.45 - uGyro.y * 0.32, 0.7));
+    // Moonlit steel-blue ambient grazing light shifting with mobile gyroscope angle + gentle ambient breath
+    float waveX = sin(uTime * 0.34) * 0.26 * uAmbientWave;
+    float waveY = cos(uTime * 0.27) * 0.22 * uAmbientWave;
+    vec3 moonDir = normalize(vec3(-0.55 + uGyro.x * 0.38 + waveX, 0.45 - uGyro.y * 0.32 + waveY, 0.7));
     float ndlMoon = max(0.0, dot(N, moonDir));
     float edgeMask = clamp(length(centered) * 0.95 + 0.35, 0.25, 1.25);
-    vec3 moonAmbient = uSky * (0.28 + ndlMoon * 0.85) * uAmbient * edgeMask * (0.55 + 0.45 * hitH);
+    float breath = 1.0 + sin(uTime * 0.55 + centered.x * 1.4 - centered.y * 1.1) * 0.14 * uAmbientWave;
+    vec3 moonAmbient = uSky * (0.28 + ndlMoon * 0.85) * uAmbient * breath * edgeMask * (0.55 + 0.45 * hitH);
+
+    // Subtle traveling warm sheen across mineral ridges when ambient texture motion is enabled
+    float sheenWave = pow(max(0.0, sin(hitUv.x * 2.1 - hitUv.y * 1.7 + uTime * 0.42)), 5.0) * 0.16 * uAmbientWave;
+    vec3 mineralSheen = uLightColor * spec * sheenWave * (0.4 + 0.6 * hitH);
 
     // Combine lit mineral ground
-    vec3 ground = albedo * (cursorLantern + moonAmbient) + uLightColor * spec * radialAtten * uLightIntensity * 0.22 * shadow;
+    vec3 ground = albedo * (cursorLantern + moonAmbient)
+      + uLightColor * spec * radialAtten * uLightIntensity * 0.22 * shadow
+      + mineralSheen;
 
     // Exact orchestrated.nl exponential exposure + #0a0a0a veil + anti-banding dither
     const vec3 VEIL = vec3(10.0 / 255.0);

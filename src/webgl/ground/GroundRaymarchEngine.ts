@@ -5,6 +5,7 @@ import { worldState } from '@/motion/worldState';
 export interface GroundEngineOptions {
   alwaysVisible?: boolean;
   presenceLevel?: number;
+  ambientMotion?: boolean;
 }
 
 /**
@@ -21,6 +22,8 @@ export class GroundRaymarchEngine {
   private textures: THREE.Texture[] = [];
   private readonly alwaysVisible: boolean;
   private readonly presenceLevel: number;
+  private readonly ambientMotion: boolean;
+  private readonly reducedMotion: boolean;
 
   private rafId = 0;
   private prevTime = performance.now();
@@ -39,6 +42,11 @@ export class GroundRaymarchEngine {
   constructor(canvas: HTMLCanvasElement, options: GroundEngineOptions = {}) {
     this.alwaysVisible = Boolean(options.alwaysVisible);
     this.presenceLevel = options.presenceLevel ?? 0.72;
+    this.ambientMotion = Boolean(options.ambientMotion);
+    this.reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.presence = this.alwaysVisible ? this.presenceLevel : 0;
 
     const width = window.innerWidth;
@@ -106,7 +114,9 @@ export class GroundRaymarchEngine {
         uSpecular: { value: 0.45 },
         uPresence: { value: 0 },
         uTint: { value: new THREE.Vector4(59 / 255, 69 / 255, 90 / 255, 0) },
-        uSteps: { value: isCoarse ? 12 : 20 },
+        uSteps: { value: isCoarse ? 8 : 20 },
+        uTime: { value: 0 },
+        uAmbientWave: { value: this.ambientMotion && !this.reducedMotion ? 1 : 0 },
       },
     });
 
@@ -124,7 +134,7 @@ export class GroundRaymarchEngine {
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.material.uniforms.uResolution.value.set(w, h);
-    this.material.uniforms.uSteps.value = isCoarse ? 12 : 20;
+    this.material.uniforms.uSteps.value = isCoarse ? 8 : 20;
   };
 
   private loop = () => {
@@ -190,26 +200,37 @@ export class GroundRaymarchEngine {
 
     this.presence += (targetPresence - this.presence) * Math.min(1, dt * 8.5);
 
-    // Smooth cursor lantern OR mobile gyroscope light follow
+    const ambientOn = this.ambientMotion && !this.reducedMotion;
+    const pointerIdle = !worldState.pointerInside || now - worldState.lastPointerMoveMs > 2400;
+
+    // Smooth cursor lantern OR mobile gyroscope light follow OR autonomous ambient Lissajous sweep
     const useGyroLight = worldState.gyroActive || isCoarse;
-    const targetLx = useGyroLight
-      ? Math.max(0.08, Math.min(0.92, 0.5 + this.gyroX * 0.44))
-      : worldState.pointerInside
-        ? worldState.cursorNx
-        : 0.58;
-    const targetLy = useGyroLight
-      ? Math.max(0.1, Math.min(0.9, 0.5 - this.gyroY * 0.42))
-      : worldState.pointerInside
-        ? 1.0 - worldState.cursorNy
-        : 0.48;
+    let targetLx: number;
+    let targetLy: number;
+    if (useGyroLight) {
+      const autoOrbitX = ambientOn ? Math.sin(this.elapsed * 0.36) * 0.14 : 0;
+      const autoOrbitY = ambientOn ? Math.cos(this.elapsed * 0.28) * 0.12 : 0;
+      targetLx = Math.max(0.08, Math.min(0.92, 0.5 + this.gyroX * 0.44 + autoOrbitX));
+      targetLy = Math.max(0.1, Math.min(0.9, 0.5 - this.gyroY * 0.42 + autoOrbitY));
+    } else if (ambientOn && pointerIdle) {
+      targetLx = 0.52 + Math.sin(this.elapsed * 0.34) * 0.26;
+      targetLy = 0.48 + Math.sin(this.elapsed * 0.52) * 0.19;
+    } else if (worldState.pointerInside) {
+      targetLx = worldState.cursorNx;
+      targetLy = 1.0 - worldState.cursorNy;
+    } else {
+      targetLx = 0.58;
+      targetLy = 0.48;
+    }
     const dx = targetLx - this.lightX;
     const dy = targetLy - this.lightY;
-    this.lightX += dx * Math.min(1, dt * 8.5);
-    this.lightY += dy * Math.min(1, dt * 8.5);
+    this.lightX += dx * Math.min(1, dt * (ambientOn && pointerIdle ? 3.5 : 8.5));
+    this.lightY += dy * Math.min(1, dt * (ambientOn && pointerIdle ? 3.5 : 8.5));
 
+    const ambientPulse = ambientOn ? 0.22 + 0.14 * Math.sin(this.elapsed * 0.72) : 0;
     const moveEnergy = Math.min(
       1,
-      Math.hypot(dx, dy) * 14 + worldState.cursorSpeed * 0.9 + worldState.gyroVel * 1.15,
+      Math.hypot(dx, dy) * 14 + worldState.cursorSpeed * 0.9 + worldState.gyroVel * 1.15 + ambientPulse,
     );
     this.lightMotion += (moveEnergy - this.lightMotion) * Math.min(1, dt * 5.0);
 
@@ -218,14 +239,25 @@ export class GroundRaymarchEngine {
 
     const gyroUvX = -this.gyroX * 0.22;
     const gyroUvY = this.gyroY * 0.18;
+    const ambientDriftX = ambientOn
+      ? this.elapsed * 0.0085 + Math.sin(this.elapsed * 0.18) * 0.028
+      : 0;
+    const ambientDriftY = ambientOn
+      ? -this.elapsed * 0.0065 + Math.cos(this.elapsed * 0.14) * 0.022
+      : 0;
     const gyroDepthBoost = worldState.gyroActive || isCoarse ? 0.048 : 0.025;
 
     this.material.uniforms.uTile.value = 1.2 * zoomScale;
     this.material.uniforms.uTilt.value = worldState.caseOpen ? 0.08 : tiltRad;
     this.material.uniforms.uDepth.value += (gyroDepthBoost - this.material.uniforms.uDepth.value) * Math.min(1, dt * 6);
-    this.material.uniforms.uOffset.value.set(0.37 + gyroUvX, -driftCurve / 1.2 + gyroUvY);
+    this.material.uniforms.uOffset.value.set(
+      0.37 + gyroUvX + ambientDriftX,
+      -driftCurve / 1.2 + gyroUvY + ambientDriftY,
+    );
     this.material.uniforms.uLight.value.set(this.lightX, this.lightY);
     this.material.uniforms.uGyro.value.set(this.gyroX, this.gyroY);
+    this.material.uniforms.uTime.value = this.elapsed;
+    this.material.uniforms.uAmbientWave.value = ambientOn ? 1 : 0;
     this.material.uniforms.uLightIntensity.value =
       3.2 * (0.68 + 0.68 * this.lightMotion) * Math.max(worldState.caseOpen ? 0.78 : 0.55, lightInSmooth);
     this.material.uniforms.uAmbient.value = 1.54 * Math.max(worldState.caseOpen ? 0.9 : 0.68, lightInSmooth);

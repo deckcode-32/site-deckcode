@@ -298,3 +298,176 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Unified DeckCode Obsidian Editorial System for Tools & Utility Pages */
+.dc-obsidian-panel {
+  background: rgba(8, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.52);
+  transition: border-color 280ms ease, background-color 280ms ease;
+}
+
+.dc-obsidian-panel:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.dc-obsidian-input {
+  background: rgba(5, 7, 10, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.dc-obsidian-input::placeholder {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.dc-obsidian-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(255, 227, 214, 0.08);
+  background: rgba(7, 9, 13, 0.94);
+}
+
+.dc-pill-primary {
+  background: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.16);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.dc-pill-primary:hover:not(:disabled) {
+  background: #ffe3d6;
+  box-shadow: 0 10px 32px rgba(255, 227, 214, 0.25);
+}
+
+.dc-spotlight-card {
+  position: relative;
+}
+
+.dc-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 227, 214, 0.13),
+    rgba(70, 126, 204, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+.dc-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Hairline monochrome range slider (replaces legacy blue range input) */
+.dc-range-hairline {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.dc-range-hairline::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.dc-range-hairline::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: #ffe3d6;
+}
+
+.dc-range-hairline::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+/* Animated analog film grain using blueNoise.webp */
+@keyframes dcFilmGrainShift {
+  0% {
+    background-position: 0 0;
+  }
+  20% {
+    background-position: -32px 18px;
+  }
+  40% {
+    background-position: 24px -26px;
+  }
+  60% {
+    background-position: -18px -14px;
+  }
+  80% {
+    background-position: 36px 22px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.dc-noise-overlay {
+  background-image: url("/assets/webgl/blueNoise.webp");
+  background-size: 220px 220px;
+  background-repeat: repeat;
+  opacity: 0.048;
+  mix-blend-mode: screen;
+  animation: dcFilmGrainShift 0.85s steps(5) infinite;
+}
+
+/* Animated diagonal architectural sheen sweeping across micro dot grid */
+@keyframes dcGridSheenSweep {
+  0% {
+    transform: translate3d(-40%, -35%, 0) rotate(-18deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(38%, 35%, 0) rotate(-18deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-40%, -35%, 0) rotate(-18deg);
+    opacity: 0.25;
+  }
+}
+
+.dc-dot-grid-layer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 44%, rgba(0, 0, 0, 0.85) 0%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 44%, rgba(0, 0, 0, 0.85) 0%, transparent 82%);
+}
+
+.dc-grid-sheen {
+  animation: dcGridSheenSweep 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-noise-overlay,
+  .dc-grid-sheen {
+    animation: none;
+  }
+}

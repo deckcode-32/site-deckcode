@@ -73,7 +73,7 @@ export function SoundToggleWave() {
       onClick={() => audioEngine.toggleMute()}
       aria-label={muted || !unlocked ? 'Ativar som' : 'Silenciar som'}
       aria-pressed={!muted && unlocked}
-      className="fixed right-6 bottom-5 z-[9500] flex cursor-pointer items-center gap-2.5 px-2 py-1 text-white/80 transition-opacity hover:text-white md:right-9 md:bottom-7"
+      className="fixed right-4 bottom-4 z-[9500] flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-[#05070A]/78 px-3 py-1 text-white/80 backdrop-blur-md transition-opacity hover:text-white md:right-9 md:bottom-7 md:gap-2.5 md:rounded-none md:border-0 md:bg-transparent md:px-2 md:py-1 md:backdrop-blur-none"
     >
       <span className="ui-micro tracking-[0.1em]">{label}</span>
       <canvas ref={canvasRef} className="h-[28px] w-[40px]" />

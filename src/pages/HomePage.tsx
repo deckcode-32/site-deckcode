@@ -18,8 +18,6 @@ import type { ProjectCaseDetail } from '@/types/project';
 import { ShowreelModal } from '@/components/overlays/ShowreelModal';
 import { CreditsModal } from '@/components/overlays/CreditsModal';
 import { CaseStudyModal } from '@/components/overlays/CaseStudyModal';
-import { SoundToggleWave } from '@/components/audio/SoundToggleWave';
-import { CustomCursor } from '@/components/ui/CustomCursor';
 import { getProjectBySlug } from '@/data/projects';
 import { audioEngine } from '@/audio/DeckCodeAudioEngine';
 import { notifyWorldChange, worldState } from '@/motion/worldState';
@@ -102,21 +100,6 @@ export function HomePage({ initialCaseSlug }: { initialCaseSlug?: string } = {})
     setActiveCase(null);
     clothEngine?.finishMorphClose();
   }, [clothEngine]);
-
-  // First global pointer/key gesture unlocks Web Audio smoothly
-  useEffect(() => {
-    const unlockOnce = () => {
-      audioEngine.unlock();
-      window.removeEventListener('pointerdown', unlockOnce);
-      window.removeEventListener('keydown', unlockOnce);
-    };
-    window.addEventListener('pointerdown', unlockOnce, { passive: true });
-    window.addEventListener('keydown', unlockOnce, { passive: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlockOnce);
-      window.removeEventListener('keydown', unlockOnce);
-    };
-  }, []);
 
   const handleOpenShowreel = useCallback(() => {
     audioEngine.trigger('reelIn');
@@ -225,10 +208,6 @@ export function HomePage({ initialCaseSlug }: { initialCaseSlug?: string } = {})
       <CaseStudyModal project={activeCase} onClose={handleCloseCase} />
       <ShowreelModal open={showreelOpen} onClose={handleCloseShowreel} />
       <CreditsModal open={creditsOpen} onClose={handleCloseCredits} />
-
-      {/* Persistent Audio Sine-Wave Toggle & Custom Cursor */}
-      <SoundToggleWave />
-      <CustomCursor />
     </>
   );
 }

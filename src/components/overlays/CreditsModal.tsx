@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react';
 import { BRAND } from '@/data/brand';
@@ -8,6 +8,7 @@ import { audioEngine } from '@/audio/DeckCodeAudioEngine';
 import { getMainLenis } from '@/hooks/useDualLenis';
 import { setCursorMode, worldState } from '@/motion/worldState';
 import { DeckCodeWordmark } from '@/components/ui/DeckCodeLogo';
+import { useRouteTransition } from '@/hooks/useRouteTransition';
 import { buildWhatsAppUrl } from '@/services/whatsapp';
 import { renderQrToDataUrl } from '@/services/qrExporter';
 import {
@@ -92,7 +93,8 @@ const WHATSAPP_URL = buildWhatsAppUrl(
  * - Right Bento grid: 4 exact legacy DeckCode tool routes (/ferramentas/...) + Créditos & Ficha subview
  */
 export function CreditsModal({ open, onClose }: CreditsModalProps) {
-  const navigate = useNavigate();
+  const location = useLocation();
+  const { navigateWithTransition } = useRouteTransition();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const ambientGlowRef = useRef<HTMLDivElement | null>(null);
   const sidebarGlowRef = useRef<HTMLDivElement | null>(null);
@@ -423,7 +425,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
       animateClose(() => {
         delete document.documentElement.dataset.overlayOpen;
         delete document.documentElement.dataset.caseOpen;
-        navigate(targetPath);
+        navigateWithTransition(targetPath);
       });
     }
   };
@@ -431,10 +433,15 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
   const handleScrollToSection = (selector: string) => {
     audioEngine.unlock();
     audioEngine.trigger('confirm', 0.45);
+    const onHome = location.pathname === '/';
     animateClose(() => {
-      window.setTimeout(() => {
-        getMainLenis()?.scrollTo(selector, { duration: 1.25 });
-      }, 60);
+      if (onHome) {
+        window.setTimeout(() => {
+          getMainLenis()?.scrollTo(selector, { duration: 1.25 });
+        }, 60);
+      } else {
+        navigateWithTransition('/', { scrollToSelector: selector });
+      }
     });
   };
 
