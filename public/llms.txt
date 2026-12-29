@@ -1,0 +1,46 @@
+# DeckCode
+
+> DeckCode é um estúdio independente de engenharia digital e desenvolvimento web fundado por Caio Moura em Teresópolis, RJ, Brasil. Especializado em sites modernos, experiências WebGL 3D, shaders GLSL, animações GSAP, landing pages de alta conversão e sistemas web sob medida.
+
+## Informações principais
+- Site oficial: https://deckcode.com.br/
+- Fundador: Caio Moura (Desenvolvedor Web com mais de 5 anos de experiência; atuação na Alterdata Software)
+- Localização: Teresópolis, Rio de Janeiro, Brasil
+- Área de atuação: Brasil (atendimento remoto e presencial na Região Serrana/RJ)
+- E-mail: contato@deckcode.com.br
+- WhatsApp: +55 21 96851-9893
+
+## Serviços
+- Desenvolvimento de sites institucionais modernos, responsivos e otimizados para SEO
+- Landing pages de alta conversão
+- Experiências imersivas em WebGL, Three.js e shaders GLSL interativos
+- Animações de alta fluidez com GSAP e scroll coreografado
+- Sistemas web sob medida em React, Next.js e TypeScript
+- Otimização de performance, Core Web Vitals, SEO técnico e GEO (AI Search)
+
+## Páginas principais
+- [Início](https://deckcode.com.br/): Apresentação da DeckCode, manifesto, serviços, cases em destaque e FAQ.
+- [Portfólio](https://deckcode.com.br/portfolio): Galeria completa com 14 sites desenvolvidos pela DeckCode.
+- [Ferramentas Gratuitas](https://deckcode.com.br/ferramentas): Hub de ferramentas web gratuitas criadas pela DeckCode.
+- [Marcador de Ponto Online](https://deckcode.com.br/ferramentas/marcador-de-ponto): Ferramenta gratuita para controle de horas trabalhadas com anotações e exportação CSV.
+- [Gerador de Prompts SEO para ChatGPT](https://deckcode.com.br/ferramentas/chat-gpt): Gere 7 prompts otimizados para SEO adaptados para Site, YouTube ou Instagram.
+- [Gerador de QR Code com Logo](https://deckcode.com.br/ferramentas/gerador-qr-code): Crie QR Codes personalizados com cores, fundo transparente e logo central em PNG ou SVG.
+
+## Portfólio selecionado
+- [Site 3DOP (SaaS & 3D)](https://deckcode.com.br/portfolio/site-3dop): Site oficial de gestão inteligente, precificação real e produção para impressão 3D.
+- [Site BPWL (Imobiliário 3D)](https://deckcode.com.br/portfolio/site-bpwl): Experiência arquitetônica com maquetes 3D interativas e portfólio de 21 empreendimentos.
+- [Site Korpus Geneses (Atlas 3D & Saúde)](https://deckcode.com.br/portfolio/site-korpus-geneses): Site oficial do atlas anatômico 3D interativo e simulador biomecânico no navegador.
+- [Site Chronos (SaaS & Produtividade)](https://deckcode.com.br/portfolio/site-chronos): Site oficial de controle de ponto inteligente, Kanban e faturamento auditável.
+- [Site nf-stock (SaaS & Fiscal)](https://deckcode.com.br/portfolio/site-nf-stock): Plataforma de automação fiscal inteligente e guarda segura de documentos XML (CLT Alterdata).
+- [Site Conexão ERP (Programa & Simulador)](https://deckcode.com.br/portfolio/site-conexao-erp): Programa de indicações Alterdata com simulador interativo de ganhos (CLT Alterdata).
+- [Site Alterdata (Portal Corporativo)](https://deckcode.com.br/portfolio/site-alterdata): Portal institucional da Alterdata reunindo seu ecossistema de softwares (CLT Alterdata).
+- [Site Alterdata Experience (Evento Itinerante)](https://deckcode.com.br/portfolio/site-alterdata-experience): Hub do evento itinerante de inovação e tecnologia empresarial (CLT Alterdata).
+- [Site eContador Sollo (Plataforma)](https://deckcode.com.br/portfolio/site-econtador-sollo): Plataforma que conecta escritórios contábeis e clientes (CLT Alterdata).
+- [Site Contabil Day (Evento)](https://deckcode.com.br/portfolio/site-contabil-day): Hub digital oficial do evento contábil no ExpoMag RJ (CLT Alterdata).
+- [Site Projetando (Institucional)](https://deckcode.com.br/portfolio/site-projetando): Vitrine digital sob medida para móveis planejados personalizados.
+- [Site Recanto das Águas (Imobiliário)](https://deckcode.com.br/portfolio/site-empreendimento-projetando): Plataforma exclusiva de decoração planejada por planta e unidade.
+- [Site IA Contabil Experience (Evento & IA)](https://deckcode.com.br/portfolio/site-contabil-ia): Divulgação e inscrições do evento de IA aplicada à contabilidade (CLT Alterdata).
+- [Site Festival Cine.Ema (Cultura & Cinema)](https://deckcode.com.br/portfolio/site-cine-ema): Cinema virtual e votação online do Festival Nacional de Cinema Ambiental.
+
+## Sitemap
+- [Sitemap XML](https://deckcode.com.br/sitemap.xml)

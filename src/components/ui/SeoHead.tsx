@@ -7,6 +7,7 @@ interface SeoHeadProps {
   path?: string;
   image?: string;
   imageAlt?: string;
+  noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -32,6 +33,7 @@ export function SeoHead({
   path = '/',
   image = DEFAULT_OG_IMAGE,
   imageAlt = DEFAULT_OG_ALT,
+  noindex = false,
   jsonLd,
 }: SeoHeadProps) {
   useEffect(() => {
@@ -42,7 +44,20 @@ export function SeoHead({
 
     document.title = fullTitle;
     upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    upsertMeta(
+      'name',
+      'robots',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    );
+    upsertMeta(
+      'name',
+      'googlebot',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    );
     upsertMeta('property', 'og:locale', 'pt_BR');
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', BRAND.name);
@@ -89,7 +104,7 @@ export function SeoHead({
       const current = document.getElementById(scriptId);
       if (current) current.remove();
     };
-  }, [title, description, path, image, imageAlt, jsonLd]);
+  }, [title, description, path, image, imageAlt, noindex, jsonLd]);
 
   return null;
 }

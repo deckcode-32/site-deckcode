@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { RouteTransitionProvider } from '@/components/chrome/RouteTransitionProvider';
+import { AnalyticsTracker } from '@/components/ui/AnalyticsTracker';
 import { HomePage } from '@/pages/HomePage';
 
 const ToolsHubPage = lazy(() =>
@@ -32,6 +33,7 @@ function RouteFallback() {
 export function App() {
   return (
     <BrowserRouter>
+      <AnalyticsTracker />
       <RouteTransitionProvider>
         <Layout>
           <Suspense fallback={<RouteFallback />}>

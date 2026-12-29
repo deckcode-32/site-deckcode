@@ -103,6 +103,23 @@ export function ToolsHubPage() {
         title="Ferramentas Gratuitas Online"
         description="Ferramentas web gratuitas criadas pela DeckCode: Marcador de Ponto com exportação CSV, Gerador de Prompts SEO para ChatGPT e Gerador de QR Code com logo."
         path="/ferramentas"
+        jsonLd={[
+          {
+            '@type': 'CollectionPage',
+            name: 'Ferramentas Gratuitas Online — DeckCode',
+            description:
+              'Coleção de ferramentas web gratuitas criadas pela DeckCode para produtividade, SEO e geração de QR Codes.',
+            url: 'https://deckcode.com.br/ferramentas',
+            inLanguage: 'pt-BR',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://deckcode.com.br/' },
+              { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: 'https://deckcode.com.br/ferramentas' },
+            ],
+          },
+        ]}
       />
 
       <section

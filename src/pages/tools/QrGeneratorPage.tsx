@@ -179,6 +179,31 @@ export function QrGeneratorPage() {
         title="Gerador de QR Code Grátis com Logo (PNG e SVG)"
         description="Crie QR Codes personalizados com cores, fundo transparente, margem ajustável e logo central em alta resolução PNG ou SVG gratuitamente na DeckCode."
         path="/ferramentas/gerador-qr-code"
+        jsonLd={[
+          {
+            '@type': 'SoftwareApplication',
+            name: 'Gerador de QR Code Grátis com Logo — DeckCode',
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'Web',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+            url: 'https://deckcode.com.br/ferramentas/gerador-qr-code',
+            description:
+              'Crie QR Codes personalizados com cores, fundo transparente, margem ajustável e logo central em PNG ou SVG.',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://deckcode.com.br/' },
+              { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: 'https://deckcode.com.br/ferramentas' },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: 'Gerador de QR Code',
+                item: 'https://deckcode.com.br/ferramentas/gerador-qr-code',
+              },
+            ],
+          },
+        ]}
       />
 
       <section

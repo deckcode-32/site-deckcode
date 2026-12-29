@@ -14,6 +14,7 @@ export function NotFoundPage() {
       <SeoHead
         title="Página não encontrada (404)"
         description="A página solicitada não foi encontrada no site da DeckCode."
+        noindex
       />
 
       <section

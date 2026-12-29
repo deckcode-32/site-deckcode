@@ -123,6 +123,31 @@ export function TimeTrackerPage() {
         title="Marcador de Ponto Online com Exportação CSV"
         description="Ferramenta gratuita da DeckCode para marcar ponto, controlar horas trabalhadas, adicionar anotações e baixar planilha CSV."
         path="/ferramentas/marcador-de-ponto"
+        jsonLd={[
+          {
+            '@type': 'SoftwareApplication',
+            name: 'Marcador de Ponto Online — DeckCode',
+            applicationCategory: 'ProductivityApplication',
+            operatingSystem: 'Web',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+            url: 'https://deckcode.com.br/ferramentas/marcador-de-ponto',
+            description:
+              'Controle horas trabalhadas, adicione anotações e exporte planilha CSV gratuitamente direto no navegador.',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://deckcode.com.br/' },
+              { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: 'https://deckcode.com.br/ferramentas' },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: 'Marcador de Ponto',
+                item: 'https://deckcode.com.br/ferramentas/marcador-de-ponto',
+              },
+            ],
+          },
+        ]}
       />
 
       <section

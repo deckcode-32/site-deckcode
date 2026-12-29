@@ -47,6 +47,31 @@ export function SeoPromptsPage() {
         title="Gerador de Prompts SEO para ChatGPT"
         description="Gere 7 prompts otimizados para SEO (palavras-chave, meta descrição, title, H1-H3, texto, slug e URL amigável) adaptados para Site, YouTube ou Instagram."
         path="/ferramentas/chat-gpt"
+        jsonLd={[
+          {
+            '@type': 'SoftwareApplication',
+            name: 'Gerador de Prompts SEO para ChatGPT — DeckCode',
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+            url: 'https://deckcode.com.br/ferramentas/chat-gpt',
+            description:
+              'Gere 7 prompts otimizados para SEO adaptados para Site, YouTube ou Instagram.',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://deckcode.com.br/' },
+              { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: 'https://deckcode.com.br/ferramentas' },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: 'Prompts SEO para ChatGPT',
+                item: 'https://deckcode.com.br/ferramentas/chat-gpt',
+              },
+            ],
+          },
+        ]}
       />
 
       <section
