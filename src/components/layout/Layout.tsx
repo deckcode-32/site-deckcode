@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { BRAND } from '@/data/brand';
 import { DeckCodeWordmark } from '@/components/ui/DeckCodeLogo';
 import { CustomCursor } from '@/components/ui/CustomCursor';
+import { FloatingWhatsAppButton } from '@/components/ui/FloatingWhatsAppButton';
 import { SoundToggleWave } from '@/components/audio/SoundToggleWave';
 import { TextureBackdropLayers } from '@/components/ui/TextureBackdropLayers';
 import { CreditsModal } from '@/components/overlays/CreditsModal';
@@ -116,6 +117,7 @@ export function Layout({ children }: LayoutProps) {
     return (
       <div className="relative min-h-screen bg-[#0A0A0A] text-white">
         <main id="conteudo-principal">{children}</main>
+        <FloatingWhatsAppButton />
         <SoundToggleWave />
         <CustomCursor />
       </div>
@@ -214,8 +216,9 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </footer>
 
-      {/* 6. Fullscreen GSAP Bento Menu + Global Sound Wave + Custom Cursor */}
+      {/* 6. Fullscreen GSAP Bento Menu + Floating WhatsApp + Global Sound Wave + Custom Cursor */}
       <CreditsModal open={utilityMenuOpen} onClose={handleCloseUtilityMenu} />
+      <FloatingWhatsAppButton />
       <SoundToggleWave />
       <CustomCursor />
     </div>
