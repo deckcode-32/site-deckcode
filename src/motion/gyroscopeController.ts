@@ -145,6 +145,8 @@ export class GyroscopeController {
       worldState.gyroSupported = true;
       worldState.gyroNeedsPermission = true;
       worldState.gyroPermission = 'prompt';
+      // Escuta imediatamente caso o navegador/WebView já emita leituras e solicita silenciosamente no primeiro toque
+      this.attachSensorListener();
       this.attachFirstGestureListener();
       notifyWorldChange();
       return;

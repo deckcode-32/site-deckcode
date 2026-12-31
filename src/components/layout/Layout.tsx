@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom';
 import { BRAND } from '@/data/brand';
 import { DeckCodeWordmark } from '@/components/ui/DeckCodeLogo';
-import { GyroPermissionPill } from '@/components/ui/GyroPermissionPill';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { SoundToggleWave } from '@/components/audio/SoundToggleWave';
 import { TextureBackdropLayers } from '@/components/ui/TextureBackdropLayers';
@@ -119,7 +118,6 @@ export function Layout({ children }: LayoutProps) {
         <main id="conteudo-principal">{children}</main>
         <SoundToggleWave />
         <CustomCursor />
-        <GyroPermissionPill />
       </div>
     );
   }
@@ -216,11 +214,10 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </footer>
 
-      {/* 6. Fullscreen GSAP Bento Menu + Global Sound Wave + Custom Cursor + Gyro */}
+      {/* 6. Fullscreen GSAP Bento Menu + Global Sound Wave + Custom Cursor */}
       <CreditsModal open={utilityMenuOpen} onClose={handleCloseUtilityMenu} />
       <SoundToggleWave />
       <CustomCursor />
-      <GyroPermissionPill />
     </div>
   );
 }
